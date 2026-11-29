@@ -1,884 +1,494 @@
-import React, { useState, useCallback, useMemo, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useCallback, useEffect } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import {
   ReactFlow,
   Background,
   Controls,
   MiniMap,
-  useNodesState,
-  useEdgesState,
   Handle,
   Position,
-  MarkerType,
-  BackgroundVariant,
+  useNodesState,
+  useEdgesState,
   Node,
   Edge,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import {
-  Mail,
-  Skull,
-  Server,
-  Bug,
   ShieldAlert,
-  Terminal,
+  Server,
+  Mail,
+  Zap,
+  Globe,
+  Lock,
+  Layers,
   X,
-  RotateCcw,
   ExternalLink,
+  Activity,
+  Terminal,
+  RotateCw,
+  Share2,
   Copy,
   Check,
-  Radio,
-  Layers,
+  ArrowRight,
+  Shield,
   Crosshair,
 } from 'lucide-react';
+import { useToast } from '../context/ToastContext';
+import CyberThreatGlobe from '../components/CyberThreatGlobe';
+import MitreMatrixModal from '../components/MitreMatrixModal';
+import cyberAudio from '../utils/CyberSoundEngine';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 1. CUSTOM NODE COMPONENTS (Registered with Sentinel-AI Design Tokens)
-// ─────────────────────────────────────────────────────────────────────────────
+// ── Obsidian Intelligence Custom ReactFlow Nodes ──────────────────────────────
 
-// 1. Vector Node: Phishing Lure / Domain (Phosphor Cyan glow)
-const VectorNode: React.FC<{ data: any; selected?: boolean }> = ({ data, selected }) => (
-  <div
-    className={`p-3.5 rounded-lg font-mono transition-all duration-200 min-w-[240px] relative ${
-      selected ? 'ring-2 ring-[var(--cyan)] shadow-glow-cyan' : ''
-    }`}
-    style={{
-      background: 'var(--surface)',
-      border: '1px solid var(--cyan)',
-      boxShadow: selected
-        ? '0 0 25px -2px rgba(0, 240, 255, 0.45)'
-        : '0 0 16px -4px rgba(0, 240, 255, 0.25)',
-    }}
-  >
-    <Handle
-      type="target"
-      position={Position.Top}
-      className="!w-2.5 !h-2.5 !bg-[var(--cyan)] !border !border-white/30"
-    />
-    <div className="flex items-center gap-2.5 mb-2">
-      <div
-        className="p-1.5 rounded-md"
-        style={{
-          background: 'var(--cyan-subtle)',
-          border: '1px solid var(--cyan-dim)',
-          color: 'var(--cyan)',
-        }}
-      >
+const VectorNode = ({ data }: { data: any }) => (
+  <div className="px-4 py-3.5 rounded-xl border border-[#D59A54]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#D59A54] transition-all">
+    <Handle type="target" position={Position.Top} className="!bg-[#D59A54] !w-2.5 !h-2.5 !border-0" />
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
+      <div className="p-1.5 rounded-lg bg-[#D59A54]/15 text-[#D59A54]">
         <Mail className="w-4 h-4" />
       </div>
-      <div className="min-w-0">
-        <span
-          className="text-[9px] font-bold uppercase tracking-wider block"
-          style={{ color: 'var(--cyan)' }}
-        >
-          ✉️ Initial Access // {data.technique || 'T1566.002'}
+      <div>
+        <span className="text-[10px] font-mono text-[#D59A54] font-semibold tracking-wider block">
+          INGRESS VECTOR
         </span>
-        <span
-          className="text-xs font-bold truncate block"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {data.label}
-        </span>
+        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'Spearphishing Email'}</span>
       </div>
     </div>
-    <div
-      className="pt-2 flex items-center justify-between text-[10px]"
-      style={{ borderTop: '1px solid var(--edge)' }}
-    >
-      <span className="badge badge-cyan text-[8px]">PHISHING LURE</span>
-      <span className="text-[9px]" style={{ color: 'var(--text-tertiary)' }}>
-        Vector: SMTP
-      </span>
+    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+      <div className="flex justify-between">
+        <span className="text-[#657370]">Domain:</span>
+        <span className="text-[#E7E5DE] truncate max-w-[160px]">{data.domain || 'legit-payroll.com'}</span>
+      </div>
+      <div className="flex justify-between">
+        <span className="text-[#657370]">Payload:</span>
+        <span className="text-[#D59A54] truncate max-w-[160px]">{data.payload || 'payroll_q3.xlsm'}</span>
+      </div>
+      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
+        <span className="text-[#657370]">Agent:</span>
+        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      </div>
     </div>
-    <Handle
-      type="source"
-      position={Position.Bottom}
-      className="!w-2.5 !h-2.5 !bg-[var(--cyan)] !border !border-white/30"
-    />
+    <Handle type="source" position={Position.Bottom} className="!bg-[#D59A54] !w-2.5 !h-2.5 !border-0" />
   </div>
 );
 
-// 2. Threat Actor Node: Attacker IP (Cadmium Crimson glow with pulsating ring)
-const ThreatActorNode: React.FC<{ data: any; selected?: boolean }> = ({ data, selected }) => (
-  <div
-    className={`p-3.5 rounded-lg font-mono transition-all duration-200 min-w-[240px] relative ${
-      selected ? 'ring-2 ring-[var(--crimson)] shadow-glow-crimson' : ''
-    }`}
-    style={{
-      background: 'var(--surface)',
-      border: '1px solid var(--crimson)',
-      boxShadow: selected
-        ? '0 0 28px -2px rgba(255, 30, 68, 0.55)'
-        : '0 0 18px -4px rgba(255, 30, 68, 0.30)',
-    }}
-  >
-    {/* Pulsating border ring */}
-    <div className="absolute -inset-1 rounded-lg border border-[var(--crimson)]/35 animate-pulse pointer-events-none" />
-
-    <Handle
-      type="target"
-      position={Position.Top}
-      className="!w-2.5 !h-2.5 !bg-[var(--crimson)] !border !border-white/30"
-    />
-    <div className="flex items-center gap-2.5 mb-2">
-      <div
-        className="p-1.5 rounded-md"
-        style={{
-          background: 'var(--crimson-subtle)',
-          border: '1px solid var(--crimson-dim)',
-          color: 'var(--crimson)',
-        }}
-      >
-        <Skull className="w-4 h-4" />
+const ThreatActorNode = ({ data }: { data: any }) => (
+  <div className="px-4 py-3.5 rounded-xl border border-[#D75C60]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#D75C60] transition-all">
+    <Handle type="target" position={Position.Top} className="!bg-[#D75C60] !w-2.5 !h-2.5 !border-0" />
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
+      <div className="p-1.5 rounded-lg bg-[#D75C60]/15 text-[#D75C60]">
+        <Zap className="w-4 h-4" />
       </div>
-      <div className="min-w-0">
-        <span
-          className="text-[9px] font-bold uppercase tracking-wider block"
-          style={{ color: 'var(--crimson)' }}
-        >
-          🚨 Threat Actor Entity
+      <div>
+        <span className="text-[10px] font-mono text-[#D75C60] font-semibold tracking-wider block">
+          ADVERSARY C2 INFRASTRUCTURE
         </span>
-        <span
-          className="text-xs font-bold font-mono tabular-nums truncate block"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {data.label}
-        </span>
+        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'Staging C2 Server'}</span>
       </div>
     </div>
-    <div
-      className="pt-2 flex items-center justify-between text-[10px]"
-      style={{ borderTop: '1px solid var(--edge)' }}
-    >
-      <span className="badge severity-critical text-[8px] animate-pulse">
-        ATTACKER IP
-      </span>
-      <span className="text-[9px]" style={{ color: 'var(--crimson)' }}>
-        {data.technique || 'T1110.001'} Brute-Force
-      </span>
+    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+      <div className="flex justify-between">
+        <span className="text-[#657370]">C2 Host:</span>
+        <span className="text-[#D75C60] font-bold">{data.ip || '198.51.100.44'}</span>
+      </div>
+      <div className="flex justify-between">
+        <span className="text-[#657370]">Target:</span>
+        <span className="text-[#E7E5DE]">{data.target || '192.168.1.105'}</span>
+      </div>
+      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
+        <span className="text-[#657370]">Agent:</span>
+        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      </div>
     </div>
-    <Handle
-      type="source"
-      position={Position.Bottom}
-      className="!w-2.5 !h-2.5 !bg-[var(--crimson)] !border !border-white/30"
-    />
+    <Handle type="source" position={Position.Bottom} className="!bg-[#D75C60] !w-2.5 !h-2.5 !border-0" />
   </div>
 );
 
-// 3. Target Service Node: Host Exposure & Open Ports (Electric Amber)
-const ServiceNode: React.FC<{ data: any; selected?: boolean }> = ({ data, selected }) => (
-  <div
-    className={`p-3.5 rounded-lg font-mono transition-all duration-200 min-w-[240px] relative ${
-      selected ? 'ring-2 ring-[var(--amber)] shadow-glow-amber' : ''
-    }`}
-    style={{
-      background: 'var(--surface)',
-      border: '1px solid var(--amber)',
-      boxShadow: selected
-        ? '0 0 24px -2px rgba(255, 170, 0, 0.45)'
-        : '0 0 16px -4px rgba(255, 170, 0, 0.25)',
-    }}
-  >
-    <Handle
-      type="target"
-      position={Position.Top}
-      className="!w-2.5 !h-2.5 !bg-[var(--amber)] !border !border-white/30"
-    />
-    <div className="flex items-center gap-2.5 mb-2">
-      <div
-        className="p-1.5 rounded-md"
-        style={{
-          background: 'var(--amber-subtle)',
-          border: '1px solid var(--amber-dim)',
-          color: 'var(--amber)',
-        }}
-      >
+const CveNode = ({ data }: { data: any }) => (
+  <div className="px-4 py-3.5 rounded-xl border border-[#77968A]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#77968A] transition-all">
+    <Handle type="target" position={Position.Top} className="!bg-[#77968A] !w-2.5 !h-2.5 !border-0" />
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
+      <div className="p-1.5 rounded-lg bg-[#77968A]/15 text-[#77968A]">
+        <ShieldAlert className="w-4 h-4" />
+      </div>
+      <div>
+        <span className="text-[10px] font-mono text-[#77968A] font-semibold tracking-wider block">
+          EXPLOITED VULNERABILITY
+        </span>
+        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'CVE-2021-41773'}</span>
+      </div>
+    </div>
+    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+      <div className="flex justify-between">
+        <span className="text-[#657370]">CVSS 3.1:</span>
+        <span className="text-[#D75C60] font-bold">9.8 Critical</span>
+      </div>
+      <div className="flex justify-between">
+        <span className="text-[#657370]">Service:</span>
+        <span className="text-[#E7E5DE] truncate max-w-[160px]">{data.service || 'Apache 2.4.49'}</span>
+      </div>
+      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
+        <span className="text-[#657370]">Agent:</span>
+        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      </div>
+    </div>
+    <Handle type="source" position={Position.Bottom} className="!bg-[#77968A] !w-2.5 !h-2.5 !border-0" />
+  </div>
+);
+
+const HostNode = ({ data }: { data: any }) => (
+  <div className="px-4 py-3.5 rounded-xl border border-[#48B9AD]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#48B9AD] transition-all">
+    <Handle type="target" position={Position.Top} className="!bg-[#48B9AD] !w-2.5 !h-2.5 !border-0" />
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
+      <div className="p-1.5 rounded-lg bg-[#48B9AD]/15 text-[#48B9AD]">
         <Server className="w-4 h-4" />
       </div>
-      <div className="min-w-0">
-        <span
-          className="text-[9px] font-bold uppercase tracking-wider block"
-          style={{ color: 'var(--amber)' }}
-        >
-          🖥️ Host Exposure
+      <div>
+        <span className="text-[10px] font-mono text-[#48B9AD] font-semibold tracking-wider block">
+          COMPROMISED HOST
         </span>
-        <span
-          className="text-xs font-bold truncate block"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {data.label}
-        </span>
+        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'edge-proxy-01'}</span>
       </div>
     </div>
-    <div
-      className="pt-2 flex items-center justify-between text-[10px]"
-      style={{ borderTop: '1px solid var(--edge)' }}
-    >
-      <span className="badge badge-amber text-[8px]">{data.status || 'EXPOSED'}</span>
-      <span className="text-[9px] font-mono" style={{ color: 'var(--text-tertiary)' }}>
-        {data.ports || 'Port 22 SSH / 80 HTTP'}
-      </span>
+    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+      <div className="flex justify-between">
+        <span className="text-[#657370]">Internal IP:</span>
+        <span className="text-[#48B9AD] font-bold">{data.ip || '192.168.1.105'}</span>
+      </div>
+      <div className="flex justify-between">
+        <span className="text-[#657370]">Privilege:</span>
+        <span className="text-[#D75C60] font-semibold">Root Injected</span>
+      </div>
+      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
+        <span className="text-[#657370]">Agent:</span>
+        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      </div>
     </div>
-    <Handle
-      type="source"
-      position={Position.Bottom}
-      className="!w-2.5 !h-2.5 !bg-[var(--amber)] !border !border-white/30"
-    />
+    <Handle type="source" position={Position.Bottom} className="!bg-[#48B9AD] !w-2.5 !h-2.5 !border-0" />
   </div>
 );
 
-// 4. Exploit Node: NIST NVD CVE Identifier (Laser Violet)
-const ExploitNode: React.FC<{ data: any; selected?: boolean }> = ({ data, selected }) => (
-  <div
-    className={`p-3.5 rounded-lg font-mono transition-all duration-200 min-w-[240px] relative ${
-      selected ? 'ring-2 ring-[var(--violet)] shadow-glow-violet' : ''
-    }`}
-    style={{
-      background: 'var(--surface)',
-      border: '1px solid var(--violet)',
-      boxShadow: selected
-        ? '0 0 24px -2px rgba(139, 92, 246, 0.45)'
-        : '0 0 16px -4px rgba(139, 92, 246, 0.25)',
-    }}
-  >
-    <Handle
-      type="target"
-      position={Position.Top}
-      className="!w-2.5 !h-2.5 !bg-[var(--violet)] !border !border-white/30"
-    />
-    <div className="flex items-center gap-2.5 mb-2">
-      <div
-        className="p-1.5 rounded-md"
-        style={{
-          background: 'var(--violet-subtle)',
-          border: '1px solid var(--violet-dim)',
-          color: 'var(--violet)',
-        }}
-      >
-        <Bug className="w-4 h-4" />
-      </div>
-      <div className="min-w-0">
-        <span
-          className="text-[9px] font-bold uppercase tracking-wider block"
-          style={{ color: 'var(--violet)' }}
-        >
-          ⚡ Exploited Vulnerability
-        </span>
-        <span
-          className="text-xs font-bold truncate block"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {data.label}
-        </span>
-      </div>
-    </div>
-    <div
-      className="pt-2 flex items-center justify-between text-[10px]"
-      style={{ borderTop: '1px solid var(--edge)' }}
-    >
-      <span className="badge severity-critical text-[8px]">
-        CVSS {data.cvss || '9.8'} CRITICAL
-      </span>
-      <span className="text-[9px]" style={{ color: 'var(--violet)' }}>
-        NIST NVD
-      </span>
-    </div>
-    <Handle
-      type="source"
-      position={Position.Bottom}
-      className="!w-2.5 !h-2.5 !bg-[var(--violet)] !border !border-white/30"
-    />
-  </div>
-);
+const nodeTypes = {
+  vector: VectorNode,
+  actor: ThreatActorNode,
+  cve: CveNode,
+  host: HostNode,
+};
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 2. FALLBACK ATTACK CHAIN TOPOLOGY (Scenario A Demonstration Chain)
-// ─────────────────────────────────────────────────────────────────────────────
-const defaultDemonstrationNodes: Node[] = [
+const INITIAL_NODES: Node[] = [
   {
-    id: 'node-vector',
-    type: 'vectorNode',
-    position: { x: 300, y: 40 },
+    id: '1',
+    type: 'vector',
+    position: { x: 40, y: 50 },
     data: {
-      label: 'paypa1-support.com',
-      technique: 'T1566.002',
-      category: 'Initial Access Vector',
-      agent: 'EmailHunter',
-      timestamp: '2026-10-11T10:14:00Z',
-      details: {
-        domain: 'paypa1-support.com',
-        sender: 'security@paypa1-support.com',
-        mx_status: 'NO_MX_RECORDS',
-        social_urgency_score: '0.94 (Critical)',
-        threat_type: 'Spearphishing Credential Harvester',
-        target_inbox: 'finance-admin@sentinel.internal',
-      },
+      label: 'Spearphishing Email',
+      domain: 'legit-payroll-portal.com',
+      payload: 'payroll_update_q3.xlsm',
+      agent: 'Email Hunter',
+      details: 'Macro-embedded spreadsheet attachment sent to sarah.connor@defense.corp. Auto-executes staging curl command.',
+      ioc: ['legit-payroll-portal.com', 'payroll_update_q3.xlsm', 'SHA256: 4e8f7a...390b'],
     },
   },
   {
-    id: 'node-attacker',
-    type: 'threatActorNode',
-    position: { x: 300, y: 220 },
+    id: '2',
+    type: 'actor',
+    position: { x: 380, y: 50 },
     data: {
-      label: '192.168.1.105',
-      technique: 'T1110.001',
-      category: 'Threat Actor Entity',
-      agent: 'LogForensics',
-      timestamp: '2026-10-11T10:14:03Z',
-      details: {
-        attacker_ip: '192.168.1.105',
-        failed_ssh_attempts: '3 Consecutive Failures',
-        auth_status: 'Accepted password for root (Brute-forced)',
-        subnet_zone: 'Untrusted Subnet (Perimeter Ingress)',
-        mitre_tactic: 'Credential Access / Lateral Movement',
-      },
+      label: 'Adversary C2 Server',
+      ip: '198.51.100.44:443',
+      target: '192.168.1.105',
+      agent: 'Network Recon',
+      details: 'Active command-and-control server serving second-stage payloads and beacon callbacks. Matches Russian APT-29 infrastructure.',
+      ioc: ['198.51.100.44', 'HTTPS Beaconing', 'Jitter: 45s'],
     },
   },
   {
-    id: 'node-service-ssh',
-    type: 'serviceNode',
-    position: { x: 140, y: 420 },
-    data: {
-      label: 'Port 22 SSH / Sudo (srv1)',
-      technique: 'T1548.003',
-      category: 'Host Exposure / Escalation',
-      status: 'COMPROMISED',
-      ports: 'Port 22 SSH (Open)',
-      agent: 'NetworkRecon',
-      timestamp: '2026-10-11T10:14:10Z',
-      details: {
-        daemon: 'OpenSSH 8.9p1 Ubuntu',
-        port: '22 / TCP',
-        escalation: 'sudo /bin/bash (uid=0 root)',
-        service_state: 'COMPROMISED (Privilege Escalation)',
-      },
-    },
-  },
-  {
-    id: 'node-web-service',
-    type: 'serviceNode',
-    position: { x: 460, y: 420 },
-    data: {
-      label: 'Port 80 Apache HTTPD',
-      technique: 'T1190',
-      category: 'Host Exposure / Web Service',
-      status: 'EXPOSED',
-      ports: 'Port 80 HTTP (Open)',
-      agent: 'NetworkRecon',
-      timestamp: '2026-10-11T10:14:15Z',
-      details: {
-        daemon: 'Apache HTTP Server 2.4.49',
-        port: '80 / TCP',
-        cve_vulnerable: 'CVE-2021-41773',
-        service_state: 'VULNERABLE TO PATH TRAVERSAL',
-      },
-    },
-  },
-  {
-    id: 'node-exploit',
-    type: 'exploitNode',
-    position: { x: 460, y: 620 },
+    id: '3',
+    type: 'cve',
+    position: { x: 40, y: 280 },
     data: {
       label: 'CVE-2021-41773',
-      cvss: '9.8',
-      technique: 'T1190',
-      category: 'Exploited Vulnerability',
-      agent: 'NetworkRecon & LeadSupervisor',
-      timestamp: '2026-10-11T10:14:22Z',
-      details: {
-        cve_id: 'CVE-2021-41773',
-        cvss_score: '9.8 (CRITICAL)',
-        vector: 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H',
-        vuln_type: 'Path Traversal & Remote File Disclosure',
-        remediation: 'Patch to Apache 2.4.51 or apply iptables DROP ingress rule',
-      },
+      service: 'Apache httpd 2.4.49',
+      agent: 'Log Forensics',
+      details: 'Apache path traversal exploit query detected: GET /icons/.%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd. Root access confirmed.',
+      ioc: ['CVE-2021-41773', 'CVSS 9.8', '/icons/.%2e/etc/passwd'],
+    },
+  },
+  {
+    id: '4',
+    type: 'host',
+    position: { x: 380, y: 280 },
+    data: {
+      label: 'edge-proxy-01',
+      ip: '192.168.1.105',
+      agent: 'Coordinator Swarm',
+      details: 'Compromised Linux edge proxy. Root public key injected into /root/.ssh/authorized_keys. Staged for SOAR containment.',
+      ioc: ['192.168.1.105', 'Port 22 SSH', 'Port 80 HTTPD', 'Rogue Key Injected'],
     },
   },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 3. ANIMATED DIRECTIONAL CONNECTION EDGES
-// Vector Node ➔ Threat Actor IP ➔ Exposed Service ➔ CVE Exploit
-// ─────────────────────────────────────────────────────────────────────────────
-const defaultDemonstrationEdges: Edge[] = [
+const INITIAL_EDGES: Edge[] = [
   {
-    id: 'edge-vector-attacker',
-    source: 'node-vector',
-    target: 'node-attacker',
+    id: 'e1-2',
+    source: '1',
+    target: '2',
     animated: true,
-    style: { stroke: 'var(--crimson)', strokeWidth: 2 },
-    label: 'DNS Spoof / Credential Harvest',
-    labelStyle: {
-      fill: 'var(--crimson)',
-      fontFamily: 'JetBrains Mono, monospace',
-      fontSize: 10,
-      fontWeight: 700,
-    },
-    labelBgStyle: {
-      fill: '#0B0E14',
-      fillOpacity: 0.95,
-      stroke: 'var(--crimson)',
-      strokeWidth: 1,
-    },
-    labelBgPadding: [6, 3],
-    labelBgBorderRadius: 4,
-    markerEnd: { type: MarkerType.ArrowClosed, color: '#FF1E44' },
+    style: { stroke: '#D59A54', strokeWidth: 2 },
   },
   {
-    id: 'edge-attacker-service-ssh',
-    source: 'node-attacker',
-    target: 'node-service-ssh',
+    id: 'e2-4',
+    source: '2',
+    target: '4',
     animated: true,
-    style: { stroke: 'var(--crimson)', strokeWidth: 2 },
-    label: 'SSH Brute-Force Auth (Port 22)',
-    labelStyle: {
-      fill: 'var(--crimson)',
-      fontFamily: 'JetBrains Mono, monospace',
-      fontSize: 10,
-      fontWeight: 700,
-    },
-    labelBgStyle: {
-      fill: '#0B0E14',
-      fillOpacity: 0.95,
-      stroke: 'var(--crimson)',
-      strokeWidth: 1,
-    },
-    labelBgPadding: [6, 3],
-    labelBgBorderRadius: 4,
-    markerEnd: { type: MarkerType.ArrowClosed, color: '#FF1E44' },
+    style: { stroke: '#D75C60', strokeWidth: 2 },
   },
   {
-    id: 'edge-attacker-web-service',
-    source: 'node-attacker',
-    target: 'node-web-service',
+    id: 'e3-4',
+    source: '3',
+    target: '4',
     animated: true,
-    style: { stroke: 'var(--crimson)', strokeWidth: 2 },
-    label: 'Port Scan & Recon (Port 80)',
-    labelStyle: {
-      fill: 'var(--crimson)',
-      fontFamily: 'JetBrains Mono, monospace',
-      fontSize: 10,
-      fontWeight: 700,
-    },
-    labelBgStyle: {
-      fill: '#0B0E14',
-      fillOpacity: 0.95,
-      stroke: 'var(--crimson)',
-      strokeWidth: 1,
-    },
-    labelBgPadding: [6, 3],
-    labelBgBorderRadius: 4,
-    markerEnd: { type: MarkerType.ArrowClosed, color: '#FF1E44' },
-  },
-  {
-    id: 'edge-web-exploit',
-    source: 'node-web-service',
-    target: 'node-exploit',
-    animated: true,
-    style: { stroke: 'var(--crimson)', strokeWidth: 2 },
-    label: 'Path Traversal Exploit (CVE-2021-41773)',
-    labelStyle: {
-      fill: 'var(--crimson)',
-      fontFamily: 'JetBrains Mono, monospace',
-      fontSize: 10,
-      fontWeight: 700,
-    },
-    labelBgStyle: {
-      fill: '#0B0E14',
-      fillOpacity: 0.95,
-      stroke: 'var(--crimson)',
-      strokeWidth: 1,
-    },
-    labelBgPadding: [6, 3],
-    labelBgBorderRadius: 4,
-    markerEnd: { type: MarkerType.ArrowClosed, color: '#FF1E44' },
+    style: { stroke: '#48B9AD', strokeWidth: 2 },
   },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 4. MAIN TOPOLOGY COMPONENT
-// ─────────────────────────────────────────────────────────────────────────────
-export const Topology: React.FC = () => {
+export default function Topology() {
+  const [searchParams] = useSearchParams();
+  const incidentIdParam = searchParams.get('incidentId');
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
-  const [nodes, setNodes, onNodesChange] = useNodesState(defaultDemonstrationNodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(defaultDemonstrationEdges);
-  const [selectedNodeData, setSelectedNodeData] = useState<any | null>(null);
-  const [copiedValue, setCopiedValue] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'graph' | 'globe'>('graph');
+  const [nodes, , onNodesChange] = useNodesState(INITIAL_NODES);
+  const [edges, , onEdgesChange] = useEdgesState(INITIAL_EDGES);
+  const [selectedNode, setSelectedNode] = useState<any | null>(INITIAL_NODES[0]);
+  const [showMitreModal, setShowMitreModal] = useState(false);
+  const [copiedIoc, setCopiedIoc] = useState<string | null>(null);
 
-  // Register all 4 custom node types (with serviceNode alias)
-  const nodeTypes = useMemo(
-    () => ({
-      vectorNode: VectorNode,
-      threatActorNode: ThreatActorNode,
-      serviceNode: ServiceNode,
-      targetServiceNode: ServiceNode, // backward compatibility
-      exploitNode: ExploitNode,
-    }),
-    []
-  );
+  const incidentId = incidentIdParam || 'INC-2026-98124';
 
-  // Check localStorage for active incident topology, or default to Scenario A
   useEffect(() => {
-    try {
-      const savedTopology = localStorage.getItem('sentinel_active_topology');
-      if (savedTopology) {
-        const parsed = JSON.parse(savedTopology);
-        if (parsed.nodes && parsed.nodes.length > 0) {
-          setNodes(parsed.nodes);
-        }
-        if (parsed.edges && parsed.edges.length > 0) {
-          setEdges(parsed.edges);
-        }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (showMitreModal) setShowMitreModal(false);
+        else if (selectedNode) setSelectedNode(null);
       }
-    } catch {
-      // Fallback auto-layout to Scenario A
-      setNodes(defaultDemonstrationNodes);
-      setEdges(defaultDemonstrationEdges);
-    }
-  }, [setNodes, setEdges]);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showMitreModal, selectedNode]);
 
-  // Click node handler
-  const onNodeClick = useCallback((_event: React.MouseEvent, node: Node) => {
-    setSelectedNodeData(node.data);
+  const onNodeClick = useCallback((_: any, node: Node) => {
+    cyberAudio.tactileClick();
+    setSelectedNode(node);
   }, []);
 
-  // Reset Graph View
-  const handleResetLayout = () => {
-    setNodes(defaultDemonstrationNodes);
-    setEdges(defaultDemonstrationEdges);
-    setSelectedNodeData(null);
-  };
-
-  // Copy entity value to clipboard
-  const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedValue(text);
-    setTimeout(() => setCopiedValue(null), 1500);
-  };
-
-  // Filter War Room by this entity
-  const handleFilterWarRoom = (entityLabel: string) => {
-    sessionStorage.setItem('sentinel_warroom_filter', entityLabel);
-    navigate('/war-room');
+  const handleCopyIoc = (ioc: string) => {
+    navigator.clipboard.writeText(ioc);
+    setCopiedIoc(ioc);
+    cyberAudio.tactileClick();
+    showToast('info', 'Copied to Clipboard', ioc);
+    setTimeout(() => setCopiedIoc(null), 2000);
   };
 
   return (
-    <div
-      className="h-full flex flex-col font-mono overflow-hidden select-none"
-      style={{
-        background: 'var(--canvas)',
-        color: 'var(--text-primary)',
-      }}
-    >
-      {/* ───────────────────────────────────────────────────────────────── */}
-      {/* Top Topology Controls Header                                      */}
-      {/* ───────────────────────────────────────────────────────────────── */}
-      <div
-        className="px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-10"
-        style={{
-          background: 'var(--surface)',
-          borderBottom: '1px solid var(--edge)',
-        }}
-      >
-        <div className="flex items-center gap-3">
-          <div
-            className="p-1.5 rounded-md"
-            style={{
-              background: 'var(--cyan-subtle)',
-              border: '1px solid var(--cyan-dim)',
-              color: 'var(--cyan)',
-            }}
-          >
-            <Crosshair className="w-4 h-4" />
+    <div className="w-full flex flex-col gap-8 pb-16 font-sans">
+      {/* ── TOP HEADER ── */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#28353D] pb-5">
+        <div>
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#E7E5DE] font-display">
+              Threat Intelligence & Topology
+            </h1>
+            <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#151B1F] text-[#48B9AD] border border-[#28353D] font-semibold">
+              {incidentId}
+            </span>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-sm font-bold tracking-wider" style={{ color: 'var(--text-primary)' }}>
-                ATTACK TOPOLOGY <span style={{ color: 'var(--cyan)' }}>//</span> GRAPH CANVAS
-              </h1>
-              <span className="badge badge-cyan text-[9px]">
-                CROSS-DOMAIN ATTACK CHAIN
-              </span>
-            </div>
-            <p className="text-[10px] tracking-wide mt-0.5" style={{ color: 'var(--text-tertiary)' }}>
-              Interactive directed graph tracking initial access pivot, lateral movement, and exploit execution.
-            </p>
-          </div>
+          <p className="text-xs sm:text-sm text-[#9BA6A3] mt-1 font-sans">
+            Correlated attack path topology, MITRE ATT&CK attribution, and 3D ballistic radar telemetry
+          </p>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2">
+        {/* View Mode & MITRE ATT&CK Triggers */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center rounded-lg border border-[#28353D] bg-[#151B1F] p-1 shadow-obsidianSm">
+            <button
+              onClick={() => {
+                cyberAudio.tactileClick();
+                setViewMode('graph');
+              }}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                viewMode === 'graph'
+                  ? 'bg-[#1B2428] text-[#48B9AD] border border-[#28353D] shadow-obsidianSm'
+                  : 'text-[#9BA6A3] hover:text-[#E7E5DE]'
+              }`}
+            >
+              Attack Path Graph
+            </button>
+            <button
+              onClick={() => {
+                cyberAudio.tactileClick();
+                setViewMode('globe');
+              }}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                viewMode === 'globe'
+                  ? 'bg-[#1B2428] text-[#48B9AD] border border-[#28353D] shadow-obsidianSm'
+                  : 'text-[#9BA6A3] hover:text-[#E7E5DE]'
+              }`}
+            >
+              3D Ballistic Radar
+            </button>
+          </div>
+
           <button
-            onClick={handleResetLayout}
-            className="btn btn-ghost text-xs"
-            title="Reset attack chain layout to default coordinates"
+            onClick={() => {
+              cyberAudio.tactileClick();
+              setShowMitreModal(true);
+            }}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#28353D] bg-[#151B1F] hover:bg-[#1B2428] text-xs font-semibold text-[#E7E5DE] transition-all shadow-obsidianSm cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>RESET GRAPH VIEW</span>
+            <Layers className="w-3.5 h-3.5 text-[#48B9AD]" />
+            <span>MITRE ATT&CK Matrix</span>
           </button>
         </div>
       </div>
 
-      {/* ───────────────────────────────────────────────────────────────── */}
-      {/* Main Graph Canvas Area                                            */}
-      {/* ───────────────────────────────────────────────────────────────── */}
-      <div className="flex-1 relative overflow-hidden flex">
-        <div className="flex-1 h-full relative">
-          <ReactFlow
-            nodes={nodes}
-            edges={edges}
-            onNodesChange={onNodesChange}
-            onEdgesChange={onEdgesChange}
-            onNodeClick={onNodeClick}
-            nodeTypes={nodeTypes}
-            fitView
-            fitViewOptions={{ padding: 0.2 }}
-            minZoom={0.2}
-            maxZoom={2.5}
-            proOptions={{ hideAttribution: true }}
-          >
-            {/* Subtle #10141E dot grid on obsidian canvas */}
-            <Background
-              variant={BackgroundVariant.Dots}
-              color="#10141E"
-              gap={20}
-              size={1}
-            />
+      {/* ── 4 SUMMARY METRIC PILLS ── */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="bg-[#151B1F] border border-[#28353D] rounded-xl p-4 shadow-obsidianSm">
+          <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">Correlation Graph</span>
+          <span className="text-base font-bold text-[#E7E5DE] font-mono mt-1 block">4 Nodes · 3 Vectors</span>
+        </div>
+        <div className="bg-[#151B1F] border border-[#28353D] rounded-xl p-4 shadow-obsidianSm">
+          <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">Adversary Infrastructure</span>
+          <span className="text-base font-bold text-[#D75C60] font-mono mt-1 block">198.51.100.44:443</span>
+        </div>
+        <div className="bg-[#151B1F] border border-[#28353D] rounded-xl p-4 shadow-obsidianSm">
+          <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">Active Vulnerability</span>
+          <span className="text-base font-bold text-[#77968A] font-mono mt-1 block">CVE-2021-41773</span>
+        </div>
+        <div className="bg-[#151B1F] border border-[#28353D] rounded-xl p-4 shadow-obsidianSm">
+          <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">Impacted Perimeter Target</span>
+          <span className="text-base font-bold text-[#48B9AD] font-mono mt-1 block">edge-proxy-01</span>
+        </div>
+      </div>
 
-            {/* Custom Minimap styled with obsidian glass */}
-            <MiniMap
-              nodeColor={(n) => {
-                if (n.type === 'vectorNode') return '#00F0FF';
-                if (n.type === 'threatActorNode') return '#FF1E44';
-                if (n.type === 'serviceNode' || n.type === 'targetServiceNode') return '#FFAA00';
-                if (n.type === 'exploitNode') return '#8B5CF6';
-                return '#5C6480';
-              }}
-              maskColor="rgba(5, 6, 9, 0.85)"
-              className="!bg-[#0B0E14] !border !border-white/[0.08] !rounded-lg !shadow-2xl"
-            />
-
-            {/* Zoom & Viewport Controls styled with obsidian glass */}
-            <Controls className="!bg-[#0B0E14] !border !border-white/[0.08] !rounded-lg !shadow-2xl !fill-[var(--text-secondary)]" />
-          </ReactFlow>
-
-          {/* Canvas Cyber Legend */}
-          <div
-            className="absolute bottom-5 left-5 z-10 p-3 rounded-lg text-[11px] space-y-1.5 shadow-2xl backdrop-blur-md"
-            style={{
-              background: 'rgba(11, 14, 20, 0.90)',
-              border: '1px solid var(--edge)',
-            }}
-          >
-            <span
-              className="font-mono text-[9px] uppercase font-bold tracking-wider block mb-1"
-              style={{ color: 'var(--text-tertiary)' }}
-            >
-              Attack Vector Legend
-            </span>
-            <div className="flex items-center gap-2" style={{ color: 'var(--cyan)' }}>
-              <span className="w-2 h-2 rounded-full" style={{ background: 'var(--cyan)' }} />
-              <span className="text-[10px]">Vector Node (Phishing Domain)</span>
+      {/* ── SELECTIVE DARK CANVAS VISUALIZATION STAGE (INTEGRATED SIDE-BY-SIDE DOCK) ── */}
+      <div className="relative w-full rounded-2xl border border-[#28353D] bg-[#101316] overflow-hidden shadow-obsidianLg flex flex-col lg:flex-row min-h-[580px]">
+        {/* Left Visualization Canvas */}
+        <div className="flex-1 relative min-h-[580px] w-full">
+          {viewMode === 'globe' ? (
+            <CyberThreatGlobe />
+          ) : (
+            <div className="w-full h-full min-h-[580px] relative">
+              <ReactFlow
+                nodes={nodes}
+                edges={edges}
+                onNodesChange={onNodesChange}
+                onEdgesChange={onEdgesChange}
+                nodeTypes={nodeTypes}
+                onNodeClick={onNodeClick}
+                fitView
+                className="bg-[#101316]"
+              >
+                <Background color="#28353D" gap={28} size={1} style={{ opacity: 0.5 }} />
+                <Controls className="!bg-[#151B1F] !border-[#28353D]" />
+                <MiniMap
+                  nodeColor="#48B9AD"
+                  className="!bg-[#151B1F] !border-[#28353D]"
+                  maskColor="rgba(16, 19, 22, 0.8)"
+                />
+              </ReactFlow>
             </div>
-            <div className="flex items-center gap-2" style={{ color: 'var(--crimson)' }}>
-              <span className="w-2 h-2 rounded-full" style={{ background: 'var(--crimson)' }} />
-              <span className="text-[10px]">Threat Actor Node (Attacker IP)</span>
-            </div>
-            <div className="flex items-center gap-2" style={{ color: 'var(--amber)' }}>
-              <span className="w-2 h-2 rounded-full" style={{ background: 'var(--amber)' }} />
-              <span className="text-[10px]">Target Service Node (Daemon/Port)</span>
-            </div>
-            <div className="flex items-center gap-2" style={{ color: 'var(--violet)' }}>
-              <span className="w-2 h-2 rounded-full" style={{ background: 'var(--violet)' }} />
-              <span className="text-[10px]">Exploit Node (NVD CVE Vulnerability)</span>
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* ───────────────────────────────────────────────────────────── */}
-        {/* Interactive Node Inspector (Slide-out Drawer)                 */}
-        {/* ───────────────────────────────────────────────────────────── */}
-        {selectedNodeData && (
-          <aside
-            className="w-96 flex flex-col justify-between shrink-0 z-20 p-5 backdrop-blur-xl animate-fade-up"
-            style={{
-              background: 'rgba(11, 14, 20, 0.95)',
-              borderLeft: '1px solid var(--edge)',
-            }}
-          >
+        {/* Docked Side Inspector Deck (Never Overlaps Left Visualization) */}
+        {selectedNode && (
+          <div className="w-full lg:w-96 border-t lg:border-t-0 lg:border-l border-[#28353D] bg-[#151B1F] p-6 flex flex-col justify-between text-[#E7E5DE] font-sans z-10 animate-in slide-in-from-right-4 duration-200">
             <div className="space-y-4">
-              {/* Drawer Header */}
-              <div
-                className="flex items-center justify-between pb-3"
-                style={{ borderBottom: '1px solid var(--edge)' }}
-              >
+              <div className="flex items-center justify-between border-b border-[#28353D] pb-3">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4" style={{ color: 'var(--cyan)' }} />
-                  <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-primary)' }}>
-                    Entity Telemetry Inspector
+                  <span className="w-2 h-2 rounded-full bg-[#48B9AD] animate-pulse" />
+                  <span className="text-[11px] font-mono text-[#48B9AD] font-semibold tracking-wider">
+                    FORENSIC NODE TELEMETRY
                   </span>
                 </div>
                 <button
-                  onClick={() => setSelectedNodeData(null)}
-                  className="p-1 rounded text-slate-400 hover:text-white transition-colors"
+                  onClick={() => setSelectedNode(null)}
+                  className="text-[#9BA6A3] hover:text-[#E7E5DE] p-1 rounded-md transition-colors cursor-pointer"
+                  title="Close Inspector (ESC)"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Node Title & Label */}
               <div>
-                <span
-                  className="font-mono text-[9px] uppercase font-bold tracking-wider block mb-1"
-                  style={{ color: 'var(--text-tertiary)' }}
-                >
-                  Entity Identifier
-                </span>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold font-mono truncate" style={{ color: 'var(--cyan)' }}>
-                    {selectedNodeData.label}
-                  </h3>
-                  <button
-                    onClick={() => handleCopy(selectedNodeData.label)}
-                    className="btn btn-icon btn-ghost text-[10px]"
-                    title="Copy entity to clipboard"
-                  >
-                    {copiedValue === selectedNodeData.label ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Category & MITRE ATT&CK Tactic */}
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div
-                  className="p-2.5 rounded-md"
-                  style={{ background: 'var(--surface-2)', border: '1px solid var(--edge)' }}
-                >
-                  <span className="font-mono text-[9px] uppercase font-bold block mb-1" style={{ color: 'var(--text-tertiary)' }}>
-                    Category
-                  </span>
-                  <span className="font-mono text-[10px] font-bold" style={{ color: 'var(--text-primary)' }}>
-                    {selectedNodeData.category || 'Security Artifact'}
-                  </span>
-                </div>
-
-                <div
-                  className="p-2.5 rounded-md"
-                  style={{ background: 'var(--surface-2)', border: '1px solid var(--edge)' }}
-                >
-                  <span className="font-mono text-[9px] uppercase font-bold block mb-1" style={{ color: 'var(--text-tertiary)' }}>
-                    MITRE Technique
-                  </span>
-                  <span className="badge badge-cyan text-[9px]">
-                    {selectedNodeData.technique || 'N/A'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Detection Timestamp & Associated Agent */}
-              <div
-                className="p-2.5 rounded-md space-y-1.5 text-xs"
-                style={{ background: 'var(--surface-2)', border: '1px solid var(--edge)' }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px]" style={{ color: 'var(--text-tertiary)' }}>
-                    Detected By:
-                  </span>
-                  <span className="data-chip text-[10px] font-bold" style={{ color: 'var(--cyan)' }}>
-                    {selectedNodeData.agent || 'LeadSupervisor'}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px]" style={{ color: 'var(--text-tertiary)' }}>
-                    Timestamp:
-                  </span>
-                  <span className="font-mono text-[10px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-                    {selectedNodeData.timestamp || '2026-10-11T10:14:00Z'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Raw Technical Telemetry Key-Values */}
-              <div>
-                <span
-                  className="font-mono text-[9px] uppercase font-bold tracking-wider block mb-1.5"
-                  style={{ color: 'var(--text-tertiary)' }}
-                >
-                  Raw Forensic Attributes
-                </span>
-                <div
-                  className="rounded-lg p-3 space-y-2 text-xs"
-                  style={{
-                    background: 'var(--surface-2)',
-                    border: '1px solid var(--edge)',
-                  }}
-                >
-                  {Object.entries(selectedNodeData.details || {}).map(([key, val]) => (
-                    <div
-                      key={key}
-                      className="flex justify-between items-start gap-2 pb-1.5 last:pb-0"
-                      style={{ borderBottom: '1px solid var(--edge-subtle)' }}
-                    >
-                      <span className="font-mono text-[10px] capitalize" style={{ color: 'var(--text-tertiary)' }}>
-                        {key.replace(/_/g, ' ')}:
-                      </span>
-                      <span className="font-mono font-semibold text-[10px] text-right break-all" style={{ color: 'var(--text-primary)' }}>
-                        {String(val)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Security Advisory Pill */}
-              <div
-                className="p-3 rounded-lg text-xs space-y-1"
-                style={{
-                  background: 'var(--crimson-subtle)',
-                  border: '1px solid var(--crimson-dim)',
-                  color: 'var(--crimson)',
-                }}
-              >
-                <span className="font-bold flex items-center gap-1.5 text-[11px]">
-                  <ShieldAlert className="w-3.5 h-3.5" />
-                  <span>Attack Path Correlated</span>
-                </span>
-                <p className="text-[10px] leading-relaxed opacity-90">
-                  Entity linked across email phishing lures, SSH authentication failure bursts, and daemon port exposure.
+                <h3 className="text-base font-bold text-[#E7E5DE] tracking-tight font-display">
+                  {selectedNode.data?.label}
+                </h3>
+                <p className="text-xs text-[#9BA6A3] mt-1.5 leading-relaxed">
+                  {selectedNode.data?.details}
                 </p>
               </div>
+
+              <div className="border-t border-[#28353D] pt-3 text-xs space-y-2 text-[#9BA6A3] font-mono">
+                <div className="flex justify-between">
+                  <span className="text-[#657370]">Investigator:</span>
+                  <span className="text-[#48B9AD] font-semibold">{selectedNode.data?.agent}</span>
+                </div>
+                {selectedNode.data?.ip && (
+                  <div className="flex justify-between">
+                    <span className="text-[#657370]">Host Target:</span>
+                    <span className="text-[#E7E5DE] font-bold">{selectedNode.data?.ip}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* IOC List with one-click copy */}
+              {selectedNode.data?.ioc && (
+                <div className="space-y-1.5 border-t border-[#28353D] pt-3">
+                  <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">
+                    Discovered IOC Artifacts:
+                  </span>
+                  <div className="space-y-1">
+                    {selectedNode.data.ioc.map((item: string, idx: number) => (
+                      <div
+                        key={idx}
+                        onClick={() => handleCopyIoc(item)}
+                        className="flex items-center justify-between p-2 rounded-lg bg-[#101316] border border-[#28353D] hover:border-[#48B9AD] text-xs font-mono text-[#E7E5DE] cursor-pointer transition-colors group"
+                      >
+                        <span className="truncate pr-2">{item}</span>
+                        {copiedIoc === item ? (
+                          <Check className="w-3.5 h-3.5 text-[#48B9AD] flex-shrink-0" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5 text-[#657370] group-hover:text-[#48B9AD] flex-shrink-0" />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Bottom Actions */}
-            <div
-              className="pt-4 space-y-2"
-              style={{ borderTop: '1px solid var(--edge)' }}
-            >
+            <div className="pt-4 border-t border-[#28353D] mt-6">
               <button
-                onClick={() => handleFilterWarRoom(selectedNodeData.label)}
-                className="btn btn-primary w-full text-xs py-2 shadow-glow-cyan flex items-center justify-center gap-2"
+                onClick={() => {
+                  showToast('success', 'Context Transferred', 'Loading node into Investigation Workspace');
+                  navigate('/investigate');
+                }}
+                className="w-full py-2.5 rounded-lg bg-[#48B9AD] hover:bg-[#3ca397] text-[#101316] font-semibold text-xs transition-all shadow-tealGlow flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Radio className="w-3.5 h-3.5" />
-                <span>FILTER WAR ROOM BY THIS ENTITY</span>
-              </button>
-
-              <button
-                onClick={() => setSelectedNodeData(null)}
-                className="btn btn-ghost w-full text-xs py-2"
-              >
-                CLOSE INSPECTOR
+                <span>Pivot to Investigation Workspace</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-          </aside>
+          </div>
         )}
       </div>
+
+      {/* MITRE ATT&CK Matrix Modal */}
+      {showMitreModal && <MitreMatrixModal onClose={() => setShowMitreModal(false)} />}
     </div>
   );
-};
-
-export default Topology;
+}

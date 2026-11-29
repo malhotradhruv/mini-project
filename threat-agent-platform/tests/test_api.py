@@ -142,3 +142,70 @@ class TestAPIEndpoints:
         data = response.json()
         assert data.get("error") is True
         assert data.get("status_code") == 422
+
+    def test_ingest_status_endpoint(self, client: TestClient):
+        response = client.get("/api/v1/ingest/status")
+        assert response.status_code == 200
+        data = response.json()
+        assert data["status"] == "ONLINE"
+        assert "services" in data
+        assert "imap_daemon" in data["services"]
+        assert "syslog_daemon" in data["services"]
+        assert "nvd_rag_engine" in data["services"]
+
+    def test_query_nvd_endpoint(self, client: TestClient):
+        response = client.get("/api/v1/ingest/query-nvd?cve_id=CVE-2021-41773")
+        assert response.status_code == 200
+        data = response.json()
+        assert data["status"] == "success"
+        assert data["data"]["id"] == "CVE-2021-41773"
+        assert data["data"]["cvss_score"] > 0
+
+    def test_incidents_list_endpoint(self, client: TestClient):
+        response = client.get("/api/v1/incidents")
+        assert response.status_code == 200
+        incidents = response.json()
+        assert isinstance(incidents, list)
+        if incidents:
+            first = incidents[0]
+            assert "id" in first
+            assert "severity" in first
+            assert "confidence_score" in first
+            assert "message_count" in first
+            assert "finding_count" in first
+
+    def test_incident_detail_and_topology(self, client: TestClient):
+        response = client.get("/api/v1/incidents")
+        assert response.status_code == 200
+        incidents = response.json()
+        if incidents:
+            target_id = incidents[0]["id"]
+            detail_res = client.get(f"/api/v1/incidents/{target_id}")
+            assert detail_res.status_code == 200
+            detail = detail_res.json()
+            assert "messages" in detail
+            assert "findings" in detail
+
+            topo_res = client.get(f"/api/v1/incidents/{target_id}/topology")
+            assert topo_res.status_code == 200
+            topo = topo_res.json()
+            assert "nodes" in topo
+            assert "edges" in topo
+            assert len(topo["nodes"]) > 0
+
+    def test_ingest_inject_endpoints(self, client: TestClient):
+        email_payload = {
+            "sender": "qa-tester@sentinel.internal",
+            "subject": "Automated Unit Test Injection",
+            "body": "Verification link: http://198.51.100.44/test",
+        }
+        res_email = client.post("/api/v1/ingest/inject-email", json=email_payload)
+        assert res_email.status_code == 200
+        assert res_email.json()["status"] == "success"
+
+        log_payload = {
+            "log_line": "Oct 14 09:24:19 edge-proxy-01 httpd[48102]: AH00126: Invalid URI in request GET /icons/.%2e/etc/passwd",
+        }
+        res_log = client.post("/api/v1/ingest/inject-log", json=log_payload)
+        assert res_log.status_code == 200
+        assert res_log.json()["status"] == "success"

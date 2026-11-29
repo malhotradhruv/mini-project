@@ -29,6 +29,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "480"
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 security = HTTPBearer()
+security_optional = HTTPBearer(auto_error=False)
 
 
 def _get_utc_now() -> datetime.datetime:
@@ -131,6 +132,19 @@ async def get_current_user(
     return user
 
 
+async def get_current_user_optional(
+    credentials: Optional[HTTPAuthorizationCredentials] = Security(security_optional),
+    db: AsyncSession = Depends(get_db),
+) -> Optional[User]:
+    """Optional JWT bearer validator that gracefully returns None if unauthenticated."""
+    if not credentials or not credentials.credentials:
+        return None
+    try:
+        return await get_current_user(credentials, db)
+    except HTTPException:
+        return None
+
+
 def require_role(required_role: str):
     """Dependency factory checking operator authorization role."""
     async def role_checker(current_user: User = Depends(get_current_user)) -> User:
@@ -147,6 +161,7 @@ def require_role(required_role: str):
 __all__ = [
     "AuthService",
     "get_current_user",
+    "get_current_user_optional",
     "require_role",
     "SECRET_KEY",
     "ALGORITHM",

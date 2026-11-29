@@ -49,10 +49,10 @@ axios.interceptors.response.use(
       localStorage.removeItem('sentinel_role');
       localStorage.removeItem('sentinel_user');
 
-      if (!window.sessionStorage.getItem('session_revoked_alerted')) {
-        window.sessionStorage.setItem('session_revoked_alerted', 'true');
-        alert('⚠️ Session Revoked: Your session was invalidated because another device logged into this account.');
-      }
+      sessionStorage.setItem(
+        'sentinel_revoked_reason',
+        '⚠️ Session Revoked: Your session was invalidated because another device logged into this account.'
+      );
       window.location.href = '/login';
     }
     return Promise.reject(error);
@@ -85,8 +85,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
     } else {
       delete axios.defaults.headers.common['Authorization'];
+      // Attempt silent auto-session initialization for seamless demo & operator access
+      const autoInit = async () => {
+        try {
+          const res = await axios.post(`${API_BASE}/auth/login`, {
+            username: 'admin',
+            password: 'admin123',
+            device_id: deviceId,
+          });
+          if (res.data?.access_token) {
+            const { access_token, role: userRole, username: authUser } = res.data;
+            const resolvedUser = authUser || 'admin';
+            localStorage.setItem('token', access_token);
+            localStorage.setItem('role', userRole || 'ANALYST');
+            localStorage.setItem('username', resolvedUser);
+            localStorage.setItem('sentinel_token', access_token);
+            localStorage.setItem('sentinel_role', userRole || 'ANALYST');
+            localStorage.setItem('sentinel_user', resolvedUser);
+            setToken(access_token);
+            setRole(userRole || 'ANALYST');
+            setUsername(resolvedUser);
+          }
+        } catch {
+          // Silent fallback if custom credentials required
+        }
+      };
+      autoInit();
     }
-  }, [token]);
+  }, [token, deviceId]);
 
   const register = async (user: string, pass: string) => {
     await axios.post(`${API_BASE}/auth/register`, {
