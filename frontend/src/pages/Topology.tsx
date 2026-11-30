@@ -292,48 +292,69 @@ export default function Topology() {
   };
 
   return (
-    <div className="w-full flex flex-col gap-8 pb-16 font-sans">
-      {/* ── TOP HEADER ── */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#28353D] pb-5">
-        <div>
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#E7E5DE] font-display">
-              Threat Intelligence & Topology
-            </h1>
-            <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#151B1F] text-[#48B9AD] border border-[#28353D] font-semibold">
-              {incidentId}
-            </span>
+    <div className="relative h-screen w-full bg-[#0B0E11] text-[#ECEBE4] overflow-hidden">
+      {/* ── FULL-BLEED VISUALIZATION CANVAS ── */}
+      <div className="absolute inset-0 w-full h-full">
+        {viewMode === 'globe' ? (
+          <CyberThreatGlobe />
+        ) : (
+          <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            onNodesChange={onNodesChange}
+            onEdgesChange={onEdgesChange}
+            nodeTypes={nodeTypes}
+            onNodeClick={onNodeClick}
+            fitView
+            className="bg-[#0B0E11]"
+          >
+            <Background color="#1E2830" gap={32} size={1} style={{ opacity: 0.65 }} />
+            <Controls className="!bottom-24 !left-6" />
+            <MiniMap
+              nodeColor="#48B9AD"
+              className="!bottom-24 !right-6 !bg-[#101418]/90 !border-white/10 !rounded-xl"
+              maskColor="rgba(11, 14, 17, 0.85)"
+            />
+          </ReactFlow>
+        )}
+      </div>
+
+      {/* ── FLOATING HEADER & MODE CONTROLS ── */}
+      <header className="fixed top-0 left-0 right-0 z-20 px-6 sm:px-10 pt-6 flex flex-wrap items-center justify-between gap-4 pointer-events-none">
+        <div className="pointer-events-auto">
+          <div className="flex items-center gap-2.5 text-xs font-mono text-[#7CE8DF]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7CE8DF] animate-pulse" />
+            <span>{incidentId} · 4 NODES · 3 VECTORS</span>
           </div>
-          <p className="text-xs sm:text-sm text-[#9BA6A3] mt-1 font-sans">
-            Correlated attack path topology, MITRE ATT&CK attribution, and 3D ballistic radar telemetry
-          </p>
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#ECEBE4] mt-0.5">
+            Threat Intelligence
+          </h1>
         </div>
 
-        {/* View Mode & MITRE ATT&CK Triggers */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center rounded-lg border border-[#28353D] bg-[#151B1F] p-1 shadow-obsidianSm">
+        <div className="pointer-events-auto flex items-center gap-2.5">
+          <div className="floating-glass rounded-full p-1 flex items-center gap-1">
             <button
               onClick={() => {
                 cyberAudio.tactileClick();
                 setViewMode('graph');
               }}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
                 viewMode === 'graph'
-                  ? 'bg-[#1B2428] text-[#48B9AD] border border-[#28353D] shadow-obsidianSm'
-                  : 'text-[#9BA6A3] hover:text-[#E7E5DE]'
+                  ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
+                  : 'text-[#8E9B99] hover:text-[#ECEBE4]'
               }`}
             >
-              Attack Path Graph
+              Attack Graph
             </button>
             <button
               onClick={() => {
                 cyberAudio.tactileClick();
                 setViewMode('globe');
               }}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
                 viewMode === 'globe'
-                  ? 'bg-[#1B2428] text-[#48B9AD] border border-[#28353D] shadow-obsidianSm'
-                  : 'text-[#9BA6A3] hover:text-[#E7E5DE]'
+                  ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
+                  : 'text-[#8E9B99] hover:text-[#ECEBE4]'
               }`}
             >
               3D Ballistic Radar
@@ -345,150 +366,97 @@ export default function Topology() {
               cyberAudio.tactileClick();
               setShowMitreModal(true);
             }}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#28353D] bg-[#151B1F] hover:bg-[#1B2428] text-xs font-semibold text-[#E7E5DE] transition-all shadow-obsidianSm cursor-pointer"
+            className="floating-glass px-4 py-2 rounded-full text-xs font-medium text-[#ECEBE4] hover:border-[#48B9AD]/50 flex items-center gap-2 transition-all cursor-pointer"
           >
-            <Layers className="w-3.5 h-3.5 text-[#48B9AD]" />
-            <span>MITRE ATT&CK Matrix</span>
+            <Layers className="w-3.5 h-3.5 text-[#7CE8DF]" />
+            <span className="hidden sm:inline">MITRE ATT&CK</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* ── 4 SUMMARY METRIC PILLS ── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-[#151B1F] border border-[#28353D] rounded-xl p-4 shadow-obsidianSm">
-          <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">Correlation Graph</span>
-          <span className="text-base font-bold text-[#E7E5DE] font-mono mt-1 block">4 Nodes · 3 Vectors</span>
-        </div>
-        <div className="bg-[#151B1F] border border-[#28353D] rounded-xl p-4 shadow-obsidianSm">
-          <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">Adversary Infrastructure</span>
-          <span className="text-base font-bold text-[#D75C60] font-mono mt-1 block">198.51.100.44:443</span>
-        </div>
-        <div className="bg-[#151B1F] border border-[#28353D] rounded-xl p-4 shadow-obsidianSm">
-          <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">Active Vulnerability</span>
-          <span className="text-base font-bold text-[#77968A] font-mono mt-1 block">CVE-2021-41773</span>
-        </div>
-        <div className="bg-[#151B1F] border border-[#28353D] rounded-xl p-4 shadow-obsidianSm">
-          <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">Impacted Perimeter Target</span>
-          <span className="text-base font-bold text-[#48B9AD] font-mono mt-1 block">edge-proxy-01</span>
-        </div>
-      </div>
-
-      {/* ── SELECTIVE DARK CANVAS VISUALIZATION STAGE (INTEGRATED SIDE-BY-SIDE DOCK) ── */}
-      <div className="relative w-full rounded-2xl border border-[#28353D] bg-[#101316] overflow-hidden shadow-obsidianLg flex flex-col lg:flex-row min-h-[580px]">
-        {/* Left Visualization Canvas */}
-        <div className="flex-1 relative min-h-[580px] w-full">
-          {viewMode === 'globe' ? (
-            <CyberThreatGlobe />
-          ) : (
-            <div className="w-full h-full min-h-[580px] relative">
-              <ReactFlow
-                nodes={nodes}
-                edges={edges}
-                onNodesChange={onNodesChange}
-                onEdgesChange={onEdgesChange}
-                nodeTypes={nodeTypes}
-                onNodeClick={onNodeClick}
-                fitView
-                className="bg-[#101316]"
+      {/* ── FLOATING CONTEXTUAL NODE INSPECTOR ── */}
+      {selectedNode && (
+        <aside className="fixed right-4 top-20 bottom-24 w-[calc(100vw-2rem)] sm:w-96 z-30 floating-glass rounded-2xl p-6 flex flex-col justify-between overflow-y-auto">
+          <div className="space-y-5">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#48B9AD] animate-pulse" />
+                <span className="text-[11px] font-mono text-[#7CE8DF] tracking-wider">
+                  NODE TELEMETRY
+                </span>
+              </div>
+              <button
+                onClick={() => setSelectedNode(null)}
+                className="w-7 h-7 rounded-full hover:bg-white/10 text-[#8E9B99] hover:text-[#ECEBE4] flex items-center justify-center transition-colors cursor-pointer"
+                title="Close Inspector (ESC)"
               >
-                <Background color="#28353D" gap={28} size={1} style={{ opacity: 0.5 }} />
-                <Controls className="!bg-[#151B1F] !border-[#28353D]" />
-                <MiniMap
-                  nodeColor="#48B9AD"
-                  className="!bg-[#151B1F] !border-[#28353D]"
-                  maskColor="rgba(16, 19, 22, 0.8)"
-                />
-              </ReactFlow>
+                <X className="w-4 h-4" />
+              </button>
             </div>
-          )}
-        </div>
 
-        {/* Docked Side Inspector Deck (Never Overlaps Left Visualization) */}
-        {selectedNode && (
-          <div className="w-full lg:w-96 border-t lg:border-t-0 lg:border-l border-[#28353D] bg-[#151B1F] p-6 flex flex-col justify-between text-[#E7E5DE] font-sans z-10 animate-in slide-in-from-right-4 duration-200">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-[#28353D] pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#48B9AD] animate-pulse" />
-                  <span className="text-[11px] font-mono text-[#48B9AD] font-semibold tracking-wider">
-                    FORENSIC NODE TELEMETRY
-                  </span>
-                </div>
-                <button
-                  onClick={() => setSelectedNode(null)}
-                  className="text-[#9BA6A3] hover:text-[#E7E5DE] p-1 rounded-md transition-colors cursor-pointer"
-                  title="Close Inspector (ESC)"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+            <div>
+              <h3 className="text-xl font-semibold text-[#ECEBE4] tracking-tight font-display">
+                {selectedNode.data?.label}
+              </h3>
+              <p className="text-sm text-[#C8D0CE] mt-2 leading-relaxed font-light">
+                {selectedNode.data?.details}
+              </p>
+            </div>
+
+            <div className="border-t border-white/10 pt-4 text-xs space-y-2.5 text-[#8E9B99] font-mono">
+              <div className="flex justify-between">
+                <span>Investigator</span>
+                <span className="text-[#48B9AD] font-semibold">{selectedNode.data?.agent}</span>
               </div>
-
-              <div>
-                <h3 className="text-base font-bold text-[#E7E5DE] tracking-tight font-display">
-                  {selectedNode.data?.label}
-                </h3>
-                <p className="text-xs text-[#9BA6A3] mt-1.5 leading-relaxed">
-                  {selectedNode.data?.details}
-                </p>
-              </div>
-
-              <div className="border-t border-[#28353D] pt-3 text-xs space-y-2 text-[#9BA6A3] font-mono">
+              {selectedNode.data?.ip && (
                 <div className="flex justify-between">
-                  <span className="text-[#657370]">Investigator:</span>
-                  <span className="text-[#48B9AD] font-semibold">{selectedNode.data?.agent}</span>
-                </div>
-                {selectedNode.data?.ip && (
-                  <div className="flex justify-between">
-                    <span className="text-[#657370]">Host Target:</span>
-                    <span className="text-[#E7E5DE] font-bold">{selectedNode.data?.ip}</span>
-                  </div>
-                )}
-              </div>
-
-              {/* IOC List with one-click copy */}
-              {selectedNode.data?.ioc && (
-                <div className="space-y-1.5 border-t border-[#28353D] pt-3">
-                  <span className="text-[10px] font-mono text-[#77968A] uppercase tracking-wider block">
-                    Discovered IOC Artifacts:
-                  </span>
-                  <div className="space-y-1">
-                    {selectedNode.data.ioc.map((item: string, idx: number) => (
-                      <div
-                        key={idx}
-                        onClick={() => handleCopyIoc(item)}
-                        className="flex items-center justify-between p-2 rounded-lg bg-[#101316] border border-[#28353D] hover:border-[#48B9AD] text-xs font-mono text-[#E7E5DE] cursor-pointer transition-colors group"
-                      >
-                        <span className="truncate pr-2">{item}</span>
-                        {copiedIoc === item ? (
-                          <Check className="w-3.5 h-3.5 text-[#48B9AD] flex-shrink-0" />
-                        ) : (
-                          <Copy className="w-3.5 h-3.5 text-[#657370] group-hover:text-[#48B9AD] flex-shrink-0" />
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                  <span>Host Target</span>
+                  <span className="text-[#ECEBE4]">{selectedNode.data?.ip}</span>
                 </div>
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#28353D] mt-6">
-              <button
-                onClick={() => {
-                  showToast('success', 'Context Transferred', 'Loading node into Investigation Workspace');
-                  navigate('/investigate');
-                }}
-                className="w-full py-2.5 rounded-lg bg-[#48B9AD] hover:bg-[#3ca397] text-[#101316] font-semibold text-xs transition-all shadow-tealGlow flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Pivot to Investigation Workspace</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+            {selectedNode.data?.ioc && (
+              <div className="space-y-2 border-t border-white/10 pt-4">
+                <span className="text-[11px] font-mono text-[#8E9B99] uppercase tracking-wider block">
+                  Discovered Indicators
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {selectedNode.data.ioc.map((item: string, idx: number) => (
+                    <button
+                      key={idx}
+                      onClick={() => handleCopyIoc(item)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[#ECEBE4] cursor-pointer transition-colors"
+                    >
+                      <span className="truncate max-w-[200px]">{item}</span>
+                      {copiedIoc === item ? (
+                        <Check className="w-3 h-3 text-[#48B9AD]" />
+                      ) : (
+                        <Copy className="w-3 h-3 text-[#8E9B99]" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-        )}
-      </div>
 
-      {/* MITRE ATT&CK Matrix Modal */}
-      {showMitreModal && <MitreMatrixModal onClose={() => setShowMitreModal(false)} />}
+          <div className="pt-4 border-t border-white/10 mt-6">
+            <button
+              onClick={() => {
+                showToast('success', 'Context Transferred', 'Opening node in Spatial Investigation');
+                navigate('/investigate');
+              }}
+              className="w-full py-3 rounded-full bg-[#ECEBE4] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Pivot to Spatial Investigation</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </aside>
+      )}
+
+      {showMitreModal && <MitreMatrixModal isOpen={showMitreModal} onClose={() => setShowMitreModal(false)} />}
     </div>
   );
 }

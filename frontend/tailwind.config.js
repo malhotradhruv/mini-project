@@ -13,29 +13,30 @@ export default {
         display: ['"Space Grotesk"', '"Inter"', 'sans-serif'],
       },
       colors: {
-        // Sentinel-AI Obsidian Intelligence Palette
         obsidian: {
-          bg: '#101316',          // Main Deep Graphite Background
-          bgSub: '#151B1F',       // Secondary Atmosphere Background
-          surface: '#1B2428',     // Elevated Technical Surface
-          surfaceSub: '#222B30',  // Secondary Interactive Surface
-          border: '#28353D',      // Subtle Architectural Border
-          borderSubtle: '#1E282E',// Hairline Sub-divider
-          borderHighlight: '#34454F', // Hover/Active Border
-          text: '#E7E5DE',        // Warm Off-White Primary Text
-          muted: '#9BA6A3',       // Muted Mist Slate Secondary Text
-          dim: '#657370',         // Subdued Tertiary Annotations
-          sage: '#77968A',        // Muted Sage Architectural Accent
-          teal: '#48B9AD',        // Primary Intelligence Accent / Telemetry
-          amber: '#D59A54',       // Signal Amber Warning
-          red: '#D75C60',         // Understated Critical Threat Red
+          bg: '#0B0E11',
+          bgSub: '#101418',
+          surface: '#151B20',
+          surfaceSub: '#1C242B',
+          border: '#242F38',
+          borderSubtle: '#192229',
+          borderHighlight: '#354552',
+          text: '#ECEBE4',
+          titanium: '#C8D0CE',
+          muted: '#8E9B99',
+          dim: '#5C6A68',
+          sage: '#77968A',
+          teal: '#48B9AD',
+          cyan: '#7CE8DF',
+          amber: '#D59A54',
+          red: '#D75C60',
         },
       },
       boxShadow: {
-        obsidianSm: '0 2px 8px -2px rgba(0, 0, 0, 0.45)',
-        obsidianMd: '0 8px 24px -4px rgba(0, 0, 0, 0.55)',
-        obsidianLg: '0 16px 40px -8px rgba(0, 0, 0, 0.70)',
-        tealGlow: '0 0 20px -4px rgba(72, 185, 173, 0.25)',
+        obsidianSm: '0 4px 16px -4px rgba(0, 0, 0, 0.55)',
+        obsidianMd: '0 12px 32px -6px rgba(0, 0, 0, 0.70)',
+        obsidianLg: '0 24px 60px -12px rgba(0, 0, 0, 0.85)',
+        tealGlow: '0 0 28px -6px rgba(72, 185, 173, 0.35)',
       },
     },
   },

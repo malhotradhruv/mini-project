@@ -56,6 +56,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       shortcut: 'G O',
       action: () => {
         cyberAudio.tactileClick();
+        navigate('/overview');
+        onClose();
+      },
+    },
+    {
+      id: 'nav-cinematic',
+      title: 'Replay Cinematic Entry (The Pursuit of Intelligence)',
+      category: 'Navigation',
+      icon: Zap,
+      shortcut: 'G C',
+      action: () => {
+        cyberAudio.tactileClick();
         navigate('/');
         onClose();
       },
