@@ -1,25 +1,22 @@
-/* App.css — Sentinel-AI SOC supplementary animation overrides */
+/* App.css — Quad SOC supplementary animation overrides */
 
-/* Ensure any legacy radar-sweep references animate correctly */
 .radar-sweep {
   animation: radar-sweep 4s linear infinite;
 }
 
-/* Chart / SVG glow override */
 .recharts-cartesian-grid line {
-  stroke: rgba(255, 255, 255, 0.04) !important;
+  stroke: var(--color-rule) !important;
 }
 
-/* React Flow canvas override — obsidian background */
 .react-flow {
-  background: var(--canvas) !important;
+  background: var(--color-paper) !important;
 }
 
 .react-flow__background {
-  background: var(--canvas) !important;
+  background: var(--color-paper) !important;
 }
 
 .react-flow__background pattern circle,
 .react-flow__background pattern rect {
-  fill: rgba(255, 255, 255, 0.06) !important;
+  fill: var(--color-rule) !important;
 }

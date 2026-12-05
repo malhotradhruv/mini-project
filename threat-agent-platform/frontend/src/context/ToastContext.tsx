@@ -88,24 +88,25 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto p-4 rounded-lg bg-white ${config.border} border shadow-lg flex items-start gap-3 transition-all font-sans text-xs`}
+              className="pointer-events-auto p-4 rounded-well bg-paper-2 border border-rule flex items-start gap-3 transition-opacity font-sans text-xs"
             >
               <div className="p-0.5 rounded flex-shrink-0 mt-0.5">
                 <IconComponent className={`w-4 h-4 ${config.iconColor}`} />
               </div>
               <div className="flex-1 min-w-0">
                 {t.title && (
-                  <h4 className="font-bold text-slate-900 tracking-tight mb-0.5">
+                  <h4 className="font-medium text-ink mb-0.5">
                     {t.title}
                   </h4>
                 )}
                 {t.message && (
-                  <p className="text-slate-600 leading-relaxed break-words">{t.message}</p>
+                  <p className="text-ink-muted leading-relaxed break-words">{t.message}</p>
                 )}
               </div>
               <button
                 onClick={() => removeToast(t.id)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded transition-colors flex-shrink-0"
+                aria-label="Dismiss notification"
+                className="text-ink-muted hover:text-ink p-1 rounded transition-colors flex-shrink-0 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

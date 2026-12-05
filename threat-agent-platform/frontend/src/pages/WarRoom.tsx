@@ -25,7 +25,6 @@ import {
 } from 'lucide-react';
 import { API_BASE_URL } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import confetti from 'canvas-confetti';
 import cyberAudio from '../utils/CyberSoundEngine';
 import MitreMatrixModal from '../components/MitreMatrixModal';
 
@@ -228,8 +227,6 @@ export default function WarRoom() {
         }, 700);
       } else {
         setIsPlaying(false);
-        cyberAudio.triumph();
-        confetti({ particleCount: 40, spread: 55, origin: { y: 0.75 } });
       }
     }
     return () => clearTimeout(timerRef.current);
@@ -289,33 +286,23 @@ export default function WarRoom() {
   const orbitRadiusPct = 31;
 
   return (
-    <div className="relative min-h-screen w-full bg-[#0B0E11] text-[#ECEBE4] overflow-hidden flex flex-col justify-between pb-24">
-      {/* Subtle radial atmosphere */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 42% 50%, rgba(72, 185, 173, 0.08) 0%, rgba(11, 14, 17, 0.96) 68%)',
-        }}
-      />
-
-      {/* ── FLOATING TOP CONTROLS ── */}
-      <header className="relative z-20 px-6 sm:px-10 pt-6 flex flex-wrap items-center justify-between gap-4">
+    <div className="h-dvh w-full bg-paper text-ink flex flex-col overflow-hidden">
+      {/* ── NON-OVERLAPPING TOP HEADER ── */}
+      <header className="shrink-0 z-20 px-6 sm:px-8 py-4 bg-paper-2 border-b border-rule flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#D75C60] animate-pulse" />
-            <span className="font-mono text-xs text-[#D75C60] font-semibold">
-              {report?.severity || 'CRITICAL'} · {report?.incident_id || 'INC-2026-98124'}
+            <span className="font-mono text-xs text-obsidian-red font-medium">
+              {report?.severity || 'CRITICAL'} {report?.incident_id || 'INC-2026-98124'}
             </span>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#ECEBE4] mt-1">
-            Spatial Investigation Canvas
+          <h1 className="font-display text-2xl font-medium text-ink mt-0.5">
+            Threat Investigation
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Scenario Presets */}
-          <div className="floating-glass rounded-full p-1 flex items-center gap-1">
+          <div className="bg-paper border border-rule rounded-full p-1 flex items-center gap-1">
             {(['A', 'B', 'C'] as const).map((key) => (
               <button
                 key={key}
@@ -326,10 +313,10 @@ export default function WarRoom() {
                   setLogText(PRESETS[key].raw_logs);
                   setTargetNetwork(PRESETS[key].target_network);
                 }}
-                className={`px-3 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs transition-colors cursor-pointer ${
                   activeScenario === key
-                    ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
-                    : 'text-[#8E9B99] hover:text-[#ECEBE4]'
+                    ? 'bg-accent text-accent-ink font-medium'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 Scenario {key}
@@ -342,9 +329,9 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setDrawerMode(drawerMode === 'payload' ? 'none' : 'payload');
             }}
-            className="floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
+            className="kiln-btn-ghost !min-h-[36px] !px-3.5 text-xs flex items-center gap-2 cursor-pointer"
           >
-            <Sliders className="w-3.5 h-3.5 text-[#7CE8DF]" />
+            <Sliders className="w-3.5 h-3.5 text-obsidian-teal" />
             <span>Payload</span>
           </button>
 
@@ -353,9 +340,9 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setDrawerMode(drawerMode === 'vault' ? 'none' : 'vault');
             }}
-            className="floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
+            className="kiln-btn-ghost !min-h-[36px] !px-3.5 text-xs flex items-center gap-2 cursor-pointer"
           >
-            <Archive className="w-3.5 h-3.5 text-[#D59A54]" />
+            <Archive className="w-3.5 h-3.5 text-obsidian-amber" />
             <span>Vault</span>
           </button>
 
@@ -364,52 +351,51 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setShowMitreModal(true);
             }}
-            className="floating-glass px-3.5 py-2 rounded-full text-xs font-medium text-[#C8D0CE] hover:text-[#ECEBE4] flex items-center gap-2 cursor-pointer"
+            className="kiln-btn-ghost !min-h-[36px] !px-3.5 text-xs flex items-center gap-2 cursor-pointer"
           >
-            <Layers className="w-3.5 h-3.5 text-[#48B9AD]" />
+            <Layers className="w-3.5 h-3.5 text-obsidian-teal" />
             <span className="hidden sm:inline">MITRE ATT&CK</span>
           </button>
         </div>
       </header>
 
-      {/* ── CENTRAL SPATIAL INVESTIGATION ARENA ── */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-4 py-6 min-h-[540px]">
-        <div
-          className={`relative w-full max-w-4xl aspect-square max-h-[600px] transition-transform duration-500 ${
-            drawerMode !== 'none' ? 'lg:-translate-x-36' : ''
-          }`}
-        >
-          {/* SVG Relationship Edges */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.25" strokeDasharray="1 1.5" />
-            <circle cx="50" cy="50" r="16" fill="none" stroke="rgba(72,185,173,0.14)" strokeWidth="0.2" />
+      {/* ── MAIN WORKSPACE: ARENA + DOCKED INSPECTOR ── */}
+      <div className="flex-1 min-h-0 flex">
+        <div className="flex-1 min-w-0 flex flex-col justify-between pb-24 overflow-y-auto">
+          {/* ── CENTRAL INVESTIGATION ARENA ── */}
+          <div className="flex-1 flex items-center justify-center px-4 py-4 min-h-[420px]">
+            <div className="relative w-full max-w-2xl aspect-square max-h-[500px]">
+              {/* SVG Relationship Edges */}
+              <svg aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="31" fill="none" stroke="var(--color-rule)" strokeWidth="0.35" strokeDasharray="1 1.5" />
+                <circle cx="50" cy="50" r="16" fill="none" stroke="var(--color-rule)" strokeWidth="0.25" />
 
-            {allMessages.map((msg, idx) => {
-              const meta = AGENT_REGISTRY[msg.role] || AGENT_REGISTRY.LeadSupervisor;
-              const rad = (meta.angleDeg * Math.PI) / 180;
-              const x = 50 + Math.cos(rad) * orbitRadiusPct;
-              const y = 50 + Math.sin(rad) * orbitRadiusPct;
-              const isReached = idx <= selectedStageIndex;
-              const isSelected = idx === selectedStageIndex;
-              return (
-                <g key={`${msg.role}-${idx}`}>
-                  <line
-                    x1="50"
-                    y1="50"
-                    x2={x}
-                    y2={y}
-                    stroke={isSelected ? meta.color : isReached ? 'rgba(124,232,223,0.35)' : 'rgba(255,255,255,0.08)'}
-                    strokeWidth={isSelected ? '0.55' : '0.25'}
-                  />
-                  {isSelected && (
-                    <circle r="0.8" fill={meta.color}>
-                      <animateMotion dur="1.4s" repeatCount="indefinite" path={`M ${x} ${y} L 50 50`} />
-                    </circle>
-                  )}
-                </g>
-              );
-            })}
-          </svg>
+                {allMessages.map((msg, idx) => {
+                  const meta = AGENT_REGISTRY[msg.role] || AGENT_REGISTRY.LeadSupervisor;
+                  const rad = (meta.angleDeg * Math.PI) / 180;
+                  const x = 50 + Math.cos(rad) * orbitRadiusPct;
+                  const y = 50 + Math.sin(rad) * orbitRadiusPct;
+                  const isReached = idx <= selectedStageIndex;
+                  const isSelected = idx === selectedStageIndex;
+                  return (
+                    <g key={`${msg.role}-${idx}`}>
+                      <line
+                        x1="50"
+                        y1="50"
+                        x2={x}
+                        y2={y}
+                        stroke={isSelected ? meta.color : isReached ? 'var(--color-muted)' : 'var(--color-rule)'}
+                        strokeWidth={isSelected ? '0.6' : '0.3'}
+                      />
+                      {isSelected && (
+                        <circle r="0.8" fill={meta.color}>
+                          <animateMotion dur="1.4s" repeatCount="indefinite" path={`M ${x} ${y} L 50 50`} />
+                        </circle>
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
 
           {/* Center Core: Consensus & Incident Verdict */}
           <button
@@ -417,17 +403,17 @@ export default function WarRoom() {
               cyberAudio.tactileClick();
               setDrawerMode('consensus');
             }}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 sm:w-44 sm:h-44 rounded-full floating-glass border border-[#48B9AD]/40 hover:border-[#7CE8DF] flex flex-col items-center justify-center text-center p-4 transition-all cursor-pointer group shadow-tealGlow"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 sm:w-44 sm:h-44 rounded-full floating-glass border border-accent/40 hover:border-accent flex flex-col items-center justify-center text-center p-4 transition-colors cursor-pointer group"
           >
-            <span className="font-mono text-[10px] tracking-widest text-[#7CE8DF]">CONSENSUS</span>
-            <span className="font-display text-2xl sm:text-3xl font-semibold text-[#ECEBE4] mt-1">
+            <span className="text-xs text-obsidian-teal">Consensus</span>
+            <span className="font-display text-2xl sm:text-3xl font-medium text-ink mt-1">
               {report?.confidence || 96}%
             </span>
-            <span className="text-[11px] text-[#8E9B99] mt-1 line-clamp-1">
+            <span className="text-xs text-ink-muted mt-1 line-clamp-1">
               {report?.verdict || 'Intrusion Confirmed'}
             </span>
-            <span className="mt-2 text-[10px] font-mono text-[#48B9AD] opacity-75 group-hover:opacity-100">
-              Inspect Verdict →
+            <span className="mt-2 text-xs text-obsidian-teal opacity-80 group-hover:opacity-100 whitespace-nowrap">
+              Inspect verdict
             </span>
           </button>
 
@@ -450,22 +436,21 @@ export default function WarRoom() {
                   setDrawerMode('agent');
                 }}
                 style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 transition-all cursor-pointer group ${
+                className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 transition-opacity cursor-pointer group ${
                   isReached ? 'opacity-100' : 'opacity-40 hover:opacity-80'
                 }`}
               >
                 <div
-                  className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full floating-glass flex items-center justify-center transition-all ${
-                    isSelected ? 'scale-115 ring-2 ring-[#7CE8DF]' : 'group-hover:scale-105'
+                  className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full floating-glass flex items-center justify-center transition-colors ${
+                    isSelected ? 'ring-2 ring-accent' : ''
                   }`}
                   style={{
-                    borderColor: isSelected ? meta.color : 'rgba(255,255,255,0.14)',
-                    boxShadow: isSelected ? `0 0 24px -4px ${meta.color}66` : undefined,
+                    borderColor: isSelected ? meta.color : undefined,
                   }}
                 >
                   <Icon className="w-5 h-5" style={{ color: meta.color }} />
                 </div>
-                <div className="px-2.5 py-0.5 rounded-full bg-[#0B0E11]/85 border border-white/10 text-[11px] font-medium text-[#ECEBE4] whitespace-nowrap">
+                <div className="px-2.5 py-0.5 rounded-full bg-paper-2 border border-rule text-xs font-medium text-ink whitespace-nowrap">
                   {meta.name}
                 </div>
               </button>
@@ -474,59 +459,61 @@ export default function WarRoom() {
         </div>
       </div>
 
-      {/* ── FLOATING PLAYBACK & DISPATCH BAR ── */}
-      <div className="relative z-20 px-6 sm:px-10 flex flex-wrap items-center justify-between gap-4">
-        <div className="floating-glass rounded-full px-3 py-1.5 flex items-center gap-2">
-          <button
-            onClick={() => {
-              cyberAudio.tactileClick();
-              setIsPlaying((p) => !p);
-            }}
-            className="w-8 h-8 rounded-full bg-[#ECEBE4] text-[#0B0E11] flex items-center justify-center hover:bg-[#7CE8DF] transition-colors cursor-pointer"
-            title={isPlaying ? 'Pause Deliberation' : 'Play Deliberation'}
-          >
-            {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
-          </button>
-          <button
-            onClick={() => {
-              cyberAudio.tactileClick();
-              setSelectedStageIndex((i) => Math.min(allMessages.length - 1, i + 1));
-              setDrawerMode('agent');
-            }}
-            className="w-8 h-8 rounded-full hover:bg-white/10 text-[#C8D0CE] flex items-center justify-center transition-colors cursor-pointer"
-            title="Next Agent Stage"
-          >
-            <FastForward className="w-3.5 h-3.5" />
-          </button>
-          <span className="text-xs font-mono text-[#8E9B99] px-2">
-            Stage {selectedStageIndex + 1} / {allMessages.length}
-          </span>
+          {/* ── PLAYBACK & DISPATCH BAR (INSIDE LEFT COLUMN, ZERO OVERLAP) ── */}
+          <div className="shrink-0 px-6 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-paper-2 border border-rule rounded-full px-3 py-1.5 flex items-center gap-2">
+              <button
+                onClick={() => {
+                  cyberAudio.tactileClick();
+                  setIsPlaying((p) => !p);
+                }}
+                className="w-8 h-8 rounded-full bg-accent text-accent-ink flex items-center justify-center hover:bg-accent-focus transition-colors cursor-pointer"
+                title={isPlaying ? 'Pause Deliberation' : 'Play Deliberation'}
+              >
+                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+              </button>
+              <button
+                onClick={() => {
+                  cyberAudio.tactileClick();
+                  setSelectedStageIndex((i) => Math.min(allMessages.length - 1, i + 1));
+                  setDrawerMode('agent');
+                }}
+                className="w-8 h-8 rounded-full hover:bg-paper-3 text-ink-2 flex items-center justify-center transition-colors cursor-pointer"
+                title="Next Agent Stage"
+              >
+                <FastForward className="w-3.5 h-3.5" />
+              </button>
+              <span className="text-xs text-ink-muted px-2 num">
+                Stage {selectedStageIndex + 1} / {allMessages.length}
+              </span>
+            </div>
+
+            <button
+              onClick={handleRunInvestigation}
+              disabled={isLoading}
+              className="kiln-btn-primary text-xs cursor-pointer disabled:opacity-50"
+            >
+              <RotateCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+              <span>{isLoading ? 'Dispatching swarm…' : 'Dispatch live swarm'}</span>
+            </button>
+          </div>
         </div>
 
-        <button
-          onClick={handleRunInvestigation}
-          disabled={isLoading}
-          className="px-6 py-2.5 rounded-full bg-[#48B9AD] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50 shadow-tealGlow"
-        >
-          <RotateCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
-          <span>{isLoading ? 'Dispatching Swarm...' : 'Dispatch Live Swarm'}</span>
-        </button>
-      </div>
-
-      {/* ── CONTEXTUAL SLIDE-OVER DRAWER ── */}
-      {drawerMode !== 'none' && (
-        <aside className="fixed right-4 top-20 bottom-24 w-[calc(100vw-2rem)] sm:w-[400px] z-30 floating-glass rounded-2xl p-6 flex flex-col justify-between overflow-y-auto">
+        {/* ── DOCKED CONTEXTUAL INSPECTOR (SIDE-BY-SIDE, ZERO OVERLAP) ── */}
+        {drawerMode !== 'none' && (
+          <aside className="w-80 lg:w-96 shrink-0 border-l border-rule bg-paper-2 p-6 pb-24 flex flex-col justify-between overflow-y-auto">
           <div>
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
-              <span className="font-mono text-xs text-[#7CE8DF] tracking-wider uppercase">
-                {drawerMode === 'agent' && `Stage ${agentMeta.stageNum} · ${agentMeta.stageName}`}
-                {drawerMode === 'consensus' && 'Final Consensus & Containment'}
-                {drawerMode === 'payload' && 'Telemetry Payload Editor'}
-                {drawerMode === 'vault' && 'Incident Case Vault'}
+            <div className="flex items-center justify-between pb-4 border-b border-rule mb-5">
+              <span className="text-xs font-medium text-obsidian-teal">
+                {drawerMode === 'agent' && `Stage ${agentMeta.stageNum}: ${agentMeta.stageName}`}
+                {drawerMode === 'consensus' && 'Final consensus and containment'}
+                {drawerMode === 'payload' && 'Telemetry payload editor'}
+                {drawerMode === 'vault' && 'Incident case vault'}
               </span>
               <button
                 onClick={() => setDrawerMode('none')}
-                className="w-7 h-7 rounded-full hover:bg-white/10 flex items-center justify-center text-[#8E9B99] hover:text-[#ECEBE4] cursor-pointer"
+                aria-label="Close drawer"
+                className="w-7 h-7 rounded-full hover:bg-paper-3 flex items-center justify-center text-ink-muted hover:text-ink cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -536,41 +523,38 @@ export default function WarRoom() {
             {drawerMode === 'agent' && currentMsg && (
               <div className="space-y-5">
                 <div className="flex items-center gap-3">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center border border-white/15"
-                    style={{ backgroundColor: `${agentMeta.color}20` }}
-                  >
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center border border-rule bg-paper-3">
                     <ActiveIcon className="w-5 h-5" style={{ color: agentMeta.color }} />
                   </div>
                   <div>
-                    <h2 className="font-display text-xl font-semibold text-[#ECEBE4]">
+                    <h2 className="font-display text-xl font-medium text-ink">
                       {agentMeta.name}
                     </h2>
-                    <p className="text-xs font-mono text-[#8E9B99]">
-                      {currentMsg.action} · {currentMsg.timestamp}
+                    <p className="text-xs text-ink-muted">
+                      {currentMsg.action} ({currentMsg.timestamp})
                     </p>
                   </div>
                 </div>
 
-                <p className="text-sm text-[#C8D0CE] leading-relaxed">{currentMsg.content}</p>
+                <p className="text-sm text-ink-2 leading-relaxed">{currentMsg.content}</p>
 
                 {currentMsg.iocs?.length > 0 && (
-                  <div className="pt-4 border-t border-white/10">
-                    <div className="text-xs font-mono text-[#8E9B99] mb-3">
-                      EXTRACTED INDICATORS (CLICK TO COPY)
+                  <div className="pt-4 border-t border-rule">
+                    <div className="text-xs text-ink-muted mb-3">
+                      Extracted indicators (click to copy)
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {currentMsg.iocs.map((ioc: string) => (
                         <button
                           key={ioc}
                           onClick={() => handleCopyIoc(ioc)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[#ECEBE4] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper-3 hover:bg-paper border border-rule text-xs font-mono text-ink cursor-pointer"
                         >
                           <span>{ioc}</span>
                           {copiedIoc === ioc ? (
-                            <Check className="w-3 h-3 text-[#48B9AD]" />
+                            <Check className="w-3 h-3 text-obsidian-teal" />
                           ) : (
-                            <Copy className="w-3 h-3 text-[#8E9B99]" />
+                            <Copy className="w-3 h-3 text-ink-muted" />
                           )}
                         </button>
                       ))}
@@ -584,27 +568,27 @@ export default function WarRoom() {
             {drawerMode === 'consensus' && (
               <div className="space-y-5">
                 <div>
-                  <div className="text-xs text-[#8E9B99]">Verdict</div>
-                  <div className="font-display text-2xl font-semibold text-[#ECEBE4] mt-0.5">
+                  <div className="text-xs text-ink-muted">Verdict</div>
+                  <div className="font-display text-2xl font-medium text-ink mt-0.5">
                     {report?.verdict}
                   </div>
                 </div>
 
-                <div className="border-t border-white/10 pt-4">
-                  <div className="text-xs font-mono text-[#8E9B99] mb-2">ATTACK VECTORS</div>
-                  <ul className="space-y-2 text-sm text-[#C8D0CE]">
+                <div className="border-t border-rule pt-4">
+                  <div className="text-xs font-medium text-ink-muted mb-2">Attack vectors</div>
+                  <ul className="space-y-2 text-sm text-ink-2">
                     {(report?.attack_vectors || []).map((v: string, i: number) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="text-[#D75C60] font-mono text-xs mt-0.5">0{i + 1}</span>
+                        <span className="text-obsidian-red font-mono text-xs mt-0.5">0{i + 1}</span>
                         <span>{v}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="border-t border-white/10 pt-4">
-                  <div className="text-xs font-mono text-[#8E9B99] mb-2">CONTAINMENT PLAYBOOK</div>
-                  <pre className="p-3 rounded-xl bg-[#0B0E11] border border-white/10 text-[11px] font-mono text-[#7CE8DF] overflow-x-auto leading-relaxed">
+                <div className="border-t border-rule pt-4">
+                  <div className="text-xs font-medium text-ink-muted mb-2">Containment playbook</div>
+                  <pre className="p-3 rounded-well bg-paper border border-rule text-xs font-mono text-obsidian-teal overflow-x-auto leading-relaxed">
                     {(report?.containment_commands || []).join('\n')}
                   </pre>
                 </div>
@@ -617,12 +601,12 @@ export default function WarRoom() {
                     }}
                     className={`px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 border cursor-pointer ${
                       safetyUnlocked
-                        ? 'border-[#D59A54]/60 text-[#D59A54] bg-[#D59A54]/10'
-                        : 'border-white/15 text-[#8E9B99]'
+                        ? 'border-obsidian-amber text-obsidian-amber bg-paper-3'
+                        : 'border-rule text-ink-muted'
                     }`}
                   >
                     {safetyUnlocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
-                    <span>{safetyUnlocked ? 'Armed' : 'Unlock Safety'}</span>
+                    <span>{safetyUnlocked ? 'Armed' : 'Unlock safety'}</span>
                   </button>
 
                   <button
@@ -632,9 +616,9 @@ export default function WarRoom() {
                       setQuarantineDeployed(true);
                       showToast('success', 'Containment Executed', 'Host 192.168.1.105 isolated.');
                     }}
-                    className="flex-1 py-2 px-4 rounded-full bg-[#D75C60] hover:bg-[#e36c70] disabled:opacity-40 text-white text-xs font-semibold cursor-pointer transition-all"
+                    className="flex-1 py-2 px-4 rounded-full bg-obsidian-red disabled:opacity-40 text-paper text-xs font-medium cursor-pointer transition-opacity"
                   >
-                    {quarantineDeployed ? 'Quarantine Active' : 'Deploy Quarantine'}
+                    {quarantineDeployed ? 'Quarantine active' : 'Deploy quarantine'}
                   </button>
                 </div>
               </div>
@@ -644,36 +628,36 @@ export default function WarRoom() {
             {drawerMode === 'payload' && (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">TARGET CIDR</label>
+                  <label className="block text-xs text-ink-muted mb-1.5">Target CIDR</label>
                   <input
                     value={targetNetwork}
                     onChange={(e) => setTargetNetwork(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B0E11] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                    className="w-full px-3 py-2 rounded-well bg-paper border border-rule text-xs font-mono text-ink focus:outline-none focus:border-accent"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">EMAIL ENVELOPE</label>
+                  <label className="block text-xs text-ink-muted mb-1.5">Email envelope</label>
                   <textarea
                     rows={4}
                     value={emailText}
                     onChange={(e) => setEmailText(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B0E11] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                    className="w-full px-3 py-2 rounded-well bg-paper border border-rule text-xs font-mono text-ink focus:outline-none focus:border-accent"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">SYSLOG STREAM</label>
+                  <label className="block text-xs text-ink-muted mb-1.5">Syslog stream</label>
                   <textarea
                     rows={4}
                     value={logText}
                     onChange={(e) => setLogText(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0B0E11] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                    className="w-full px-3 py-2 rounded-well bg-paper border border-rule text-xs font-mono text-ink focus:outline-none focus:border-accent"
                   />
                 </div>
                 <button
                   onClick={handleRunInvestigation}
-                  className="w-full py-2.5 rounded-full bg-[#48B9AD] text-[#0B0E11] font-semibold text-xs cursor-pointer"
+                  className="w-full kiln-btn-primary text-xs whitespace-nowrap cursor-pointer"
                 >
-                  Run Investigation on Custom Payload
+                  Run custom payload
                 </button>
               </div>
             )}
@@ -682,29 +666,29 @@ export default function WarRoom() {
             {drawerMode === 'vault' && (
               <div className="space-y-4">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[#8E9B99] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
-                    placeholder="Filter incidents..."
+                    placeholder="Filter incidents…"
                     value={vaultSearch}
                     onChange={(e) => setVaultSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 rounded-full bg-[#0B0E11] border border-white/10 text-xs text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                    className="w-full pl-9 pr-3 py-2 rounded-full bg-paper border border-rule text-xs text-ink focus:outline-none focus:border-accent"
                   />
                 </div>
-                <div className="divide-y divide-white/10">
+                <div className="divide-y divide-rule">
                   {filteredVault.length === 0 ? (
-                    <p className="text-xs text-[#8E9B99] py-6 text-center">
+                    <p className="text-xs text-ink-muted py-6 text-center">
                       No archived incidents match your filter.
                     </p>
                   ) : (
                     filteredVault.map((inc: any) => (
                       <div key={inc.id} className="py-3 flex items-center justify-between gap-2">
                         <div>
-                          <div className="font-mono text-xs text-[#ECEBE4]">{inc.id}</div>
-                          <div className="text-xs text-[#8E9B99] line-clamp-1">{inc.root_cause}</div>
+                          <div className="font-mono text-xs text-ink">{inc.id}</div>
+                          <div className="text-xs text-ink-muted line-clamp-1">{inc.root_cause}</div>
                         </div>
                         <button
                           onClick={() => navigate(`/intelligence?incident=${inc.id}`)}
-                          className="text-xs text-[#7CE8DF] hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-xs text-obsidian-teal hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <span>Graph</span>
                           <ExternalLink className="w-3 h-3" />
@@ -717,17 +701,18 @@ export default function WarRoom() {
             )}
           </div>
 
-          <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#8E9B99]">
-            <span>Target: {targetNetwork}</span>
-            <button
-              onClick={() => navigate('/intelligence')}
-              className="text-[#7CE8DF] hover:underline cursor-pointer"
-            >
-              Open Threat Graph →
-            </button>
-          </div>
-        </aside>
-      )}
+            <div className="pt-4 border-t border-rule flex items-center justify-between text-xs text-ink-muted">
+              <span>Target: {targetNetwork}</span>
+              <button
+                onClick={() => navigate('/intelligence')}
+                className="text-obsidian-teal hover:underline cursor-pointer"
+              >
+                Open threat graph
+              </button>
+            </div>
+          </aside>
+        )}
+      </div>
 
       <MitreMatrixModal isOpen={showMitreModal} onClose={() => setShowMitreModal(false)} />
     </div>

@@ -43,78 +43,78 @@ export const BenchmarksPage: React.FC = () => {
   const totalMs = 1120;
 
   return (
-    <div className="min-h-screen w-full bg-[#0B0E11] text-[#ECEBE4] px-6 sm:px-14 lg:px-24 pt-12 pb-28">
-      {/* ── EDITORIAL HEADER ── */}
-      <header className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-white/10">
+    <div className="min-h-dvh w-full bg-paper text-ink px-6 sm:px-14 lg:px-24 pt-12 pb-28">
+      {/* ── HEADER ── */}
+      <header className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-rule">
         <div>
-          <p className="text-xs font-mono tracking-[0.2em] text-[#48B9AD] mb-3">
-            IEEE ACCESS (2025) EMPIRICAL BASELINE
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#ECEBE4]">
+          <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink">
             Swarm Performance & Telemetry
           </h1>
+          <p className="text-sm text-ink-muted mt-2">
+            Empirical baseline metrics (IEEE Access, 2025)
+          </p>
         </div>
 
         <button
           onClick={handleRunDuel}
           disabled={runningDuel}
-          className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#ECEBE4] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs transition-all cursor-pointer disabled:opacity-50"
+          className="kiln-btn-primary text-xs cursor-pointer disabled:opacity-50"
         >
-          <Zap className={`w-3.5 h-3.5 ${runningDuel ? 'animate-bounce' : ''}`} />
-          <span>{runningDuel ? 'Executing Live Probe...' : 'Run Empirical Latency Trial'}</span>
+          <Zap className="w-3.5 h-3.5" />
+          <span>{runningDuel ? 'Executing live probe…' : 'Run empirical latency trial'}</span>
         </button>
       </header>
 
-      {/* ── MONUMENTAL TYPOGRAPHIC METRICS (NO CARDS) ── */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 border-b border-white/10">
-        <div className="py-10 pr-6 border-b lg:border-b-0 lg:border-r border-white/10">
-          <div className="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-[#ECEBE4]">
+      {/* ── TYPOGRAPHIC METRICS ── */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 border-b border-rule">
+        <div className="py-10 pr-6 border-b lg:border-b-0 lg:border-r border-rule">
+          <div className="figure text-4xl sm:text-6xl text-ink">
             98.5%
           </div>
-          <div className="text-xs text-[#8E9B99] mt-2">Multi-Agent Accuracy</div>
-          <div className="text-[11px] font-mono text-[#48B9AD] mt-1">+14.2% vs Tier-2 SOC</div>
+          <div className="text-xs text-ink-muted mt-2">Multi-agent accuracy</div>
+          <div className="text-xs font-mono text-obsidian-teal mt-1">+14.2% vs Tier-2 SOC</div>
         </div>
 
-        <div className="py-10 pl-6 lg:px-8 border-b lg:border-b-0 lg:border-r border-white/10">
-          <div className="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-[#7CE8DF]">
+        <div className="py-10 pl-6 lg:px-8 border-b lg:border-b-0 lg:border-r border-rule">
+          <div className="figure text-4xl sm:text-6xl text-obsidian-teal">
             1.4s
           </div>
-          <div className="text-xs text-[#8E9B99] mt-2">Mean Time to Consensus</div>
-          <div className="text-[11px] font-mono text-[#8E9B99] mt-1">vs 42m Human Baseline</div>
+          <div className="text-xs text-ink-muted mt-2">Mean time to consensus</div>
+          <div className="text-xs font-mono text-ink-muted mt-1">vs 42m human baseline</div>
         </div>
 
-        <div className="py-10 pr-6 lg:px-8 border-r border-white/10">
-          <div className="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-[#ECEBE4]">
+        <div className="py-10 pr-6 lg:px-8 border-r border-rule">
+          <div className="figure text-4xl sm:text-6xl text-ink">
             94.2%
           </div>
-          <div className="text-xs text-[#8E9B99] mt-2">False Positive Reduction</div>
-          <div className="text-[11px] font-mono text-[#77968A] mt-1">Adversarial Red Team Filter</div>
+          <div className="text-xs text-ink-muted mt-2">False positive reduction</div>
+          <div className="text-xs font-mono text-obsidian-sage mt-1">Red team filter</div>
         </div>
 
         <div className="py-10 pl-6 lg:pl-8">
-          <div className="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-[#48B9AD]">
+          <div className="figure text-4xl sm:text-6xl text-obsidian-teal">
             {duelLatency}ms
           </div>
-          <div className="text-xs text-[#8E9B99] mt-2">Live API Round-Trip</div>
-          <div className="text-[11px] font-mono text-[#8E9B99] mt-1">FastAPI + LangGraph Core</div>
+          <div className="text-xs text-ink-muted mt-2">Live API round-trip</div>
+          <div className="text-xs font-mono text-ink-muted mt-1">FastAPI + LangGraph</div>
         </div>
       </section>
 
-      {/* ── PRECISION PIPELINE LATENCY WATERFALL ── */}
+      {/* ── PIPELINE LATENCY WATERFALL ── */}
       <section className="pt-14">
         <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#ECEBE4]">
-              Parallel Execution Waterfall
+            <h2 className="font-display text-2xl font-medium text-ink">
+              Parallel execution waterfall
             </h2>
-            <p className="text-xs text-[#8E9B99] mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               Stages 02A and 02B execute concurrently across specialized agents before Coordinator Swarm synthesis.
             </p>
           </div>
-          <span className="font-mono text-xs text-[#7CE8DF]">TOTAL CRITICAL PATH: 1,120ms</span>
+          <span className="font-mono text-xs text-obsidian-teal">Critical path: 1,120ms</span>
         </div>
 
-        <div className="border-t border-white/10">
+        <div className="border-t border-rule">
           {WATERFALL_STAGES.map((st, idx) => {
             const leftPct = (st.startMs / totalMs) * 100;
             const widthPct = (st.durMs / totalMs) * 100;
@@ -125,32 +125,31 @@ export const BenchmarksPage: React.FC = () => {
                 key={st.num}
                 onMouseEnter={() => setHoveredStage(idx)}
                 onMouseLeave={() => setHoveredStage(null)}
-                className="grid grid-cols-1 md:grid-cols-12 items-center gap-4 py-5 border-b border-white/10 transition-colors"
+                className="grid grid-cols-1 md:grid-cols-12 items-center gap-4 py-5 border-b border-rule transition-colors"
               >
                 <div className="md:col-span-4 flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-[#5C6A68] w-8">{st.num}</span>
+                  <span className="font-mono text-xs text-ink-muted w-8">{st.num}</span>
                   <div>
-                    <div className="text-sm font-medium text-[#ECEBE4]">{st.name}</div>
-                    <div className="text-xs text-[#8E9B99]">{st.agent}</div>
+                    <div className="text-sm font-medium text-ink">{st.name}</div>
+                    <div className="text-xs text-ink-muted">{st.agent}</div>
                   </div>
                 </div>
 
-                {/* SVG/Vector Timeline Bar */}
+                {/* Vector Timeline Bar */}
                 <div className="md:col-span-7 relative h-6 flex items-center">
-                  <div className="w-full h-[1px] bg-white/10" />
+                  <div className="w-full h-[1px] bg-rule" />
                   <div
-                    className="absolute h-2.5 rounded-full transition-all duration-300"
+                    className="absolute h-2.5 rounded-full transition-opacity duration-300"
                     style={{
                       left: `${leftPct}%`,
                       width: `${Math.max(widthPct, 6)}%`,
                       backgroundColor: st.color,
                       opacity: hoveredStage === null || isHovered ? 0.95 : 0.35,
-                      boxShadow: isHovered ? `0 0 18px ${st.color}80` : undefined,
                     }}
                   />
                 </div>
 
-                <div className="md:col-span-1 text-right font-mono text-xs text-[#ECEBE4]">
+                <div className="md:col-span-1 text-right font-mono text-xs text-ink">
                   {st.durMs}ms
                 </div>
               </div>

@@ -2,7 +2,7 @@ import React, { useMemo, useRef, Component, ReactNode } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
-import { InterceptorVehicle } from './InterceptorVehicle';
+import { EmailInbox3D } from './EmailInbox3D';
 
 interface CinematicSceneProps {
   scrollProgress: React.MutableRefObject<number>;
@@ -242,7 +242,7 @@ export const CinematicScene: React.FC<CinematicSceneProps> = ({
   return (
     <SceneErrorBoundary
       fallback={
-        <div className="w-full h-full bg-gradient-to-b from-[#0B0E11] via-[#10161C] to-[#0B0E11]" />
+        <div className="w-full h-full bg-[var(--color-paper)]" />
       }
     >
       <Canvas
@@ -250,14 +250,14 @@ export const CinematicScene: React.FC<CinematicSceneProps> = ({
         camera={{ position: [3.6, 1.25, 4.3], fov: 42, near: 0.1, far: 120 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
-        <color attach="background" args={['#0B0E11']} />
-        <fog attach="fog" args={['#0B0E11', 12, 48]} />
+        <color attach="background" args={['#110E0C']} />
+        <fog attach="fog" args={['#110E0C', 12, 48]} />
 
         {/* Studio Rim & Key Lighting */}
-        <ambientLight intensity={0.28} />
-        <directionalLight position={[6, 10, 8]} intensity={1.8} color="#DCE8EA" />
-        <directionalLight position={[-6, 4, -5]} intensity={1.1} color="#48B9AD" />
-        <spotLight position={[0, 8, 2]} angle={0.45} penumbra={0.8} intensity={2.2} color="#7CE8DF" />
+        <ambientLight intensity={0.3} />
+        <directionalLight position={[6, 10, 8]} intensity={1.8} color="#F5EFE6" />
+        <directionalLight position={[-6, 4, -5]} intensity={1.1} color="#E88D4F" />
+        <spotLight position={[0, 8, 2]} angle={0.45} penumbra={0.8} intensity={2.2} color="#F3C86A" />
 
         <CameraChoreography
           scrollProgress={scrollProgress}
@@ -265,7 +265,7 @@ export const CinematicScene: React.FC<CinematicSceneProps> = ({
           reducedMotion={reducedMotion}
         />
 
-        <InterceptorVehicle scrollProgress={scrollProgress} />
+        <EmailInbox3D scrollProgress={scrollProgress} />
         <TelemetryGround scrollProgress={scrollProgress} />
         <DataWakeParticles scrollProgress={scrollProgress} />
         <AgentConstellation scrollProgress={scrollProgress} />

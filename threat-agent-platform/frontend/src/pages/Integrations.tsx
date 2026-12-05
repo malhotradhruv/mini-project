@@ -129,25 +129,21 @@ export const Integrations: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#0B0E11] text-[#ECEBE4] px-6 sm:px-14 lg:px-24 pt-12 pb-28">
+    <div className="min-h-dvh w-full bg-paper text-ink px-6 sm:px-14 lg:px-24 pt-12 pb-28">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* ── LEFT COLUMN: EDITORIAL CONDUIT COMPOSER ── */}
+        {/* ── LEFT COLUMN: CONDUIT COMPOSER ── */}
         <div className="lg:col-span-5 space-y-8">
           <div>
-            <div className="flex items-center gap-2.5 text-xs font-mono text-[#48B9AD] mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#48B9AD] animate-pulse" />
-              <span>3 ACTIVE TELEMETRY CONDUITS</span>
-            </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#ECEBE4]">
+            <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink">
               Data Sources
             </h1>
-            <p className="text-sm text-[#8E9B99] mt-3 leading-relaxed">
-              Direct ingestion pipelines feeding the multi-agent swarm—mail traps, edge syslogs, and NIST vulnerability vectors.
+            <p className="text-sm text-ink-muted mt-3 leading-relaxed">
+              Ingestion pipelines feeding the multi-agent swarm: mail traps, edge syslogs, and NIST vulnerability vectors.
             </p>
           </div>
 
           {/* Minimal Conduit Switcher */}
-          <div className="flex items-center gap-2 border-y border-white/10 py-3">
+          <div className="flex items-center gap-2 border-y border-rule py-3">
             {[
               { id: 'imap', label: 'IMAP Trap', icon: Mail },
               { id: 'syslog', label: 'Syslog Stream', icon: FileText },
@@ -162,10 +158,10 @@ export const Integrations: React.FC = () => {
                     cyberAudio.tactileClick();
                     setActiveConduit(item.id as any);
                   }}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
-                      : 'text-[#8E9B99] hover:text-[#ECEBE4] hover:bg-white/5'
+                      ? 'bg-accent text-accent-ink'
+                      : 'text-ink-muted hover:text-ink hover:bg-paper-2'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -179,37 +175,37 @@ export const Integrations: React.FC = () => {
           {activeConduit === 'imap' && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">SENDER ADDRESS</label>
+                <label className="block text-xs text-ink-muted mb-1.5">Sender address</label>
                 <input
                   value={emailSender}
                   onChange={(e) => setEmailSender(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101418] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                  className="w-full px-3.5 py-2.5 rounded-well bg-paper-2 border border-rule text-xs font-mono text-ink focus:outline-none focus:border-accent"
                 />
               </div>
               <div>
-                <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">SUBJECT LINE</label>
+                <label className="block text-xs text-ink-muted mb-1.5">Subject line</label>
                 <input
                   value={emailSubject}
                   onChange={(e) => setEmailSubject(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101418] border border-white/10 text-xs text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                  className="w-full px-3.5 py-2.5 rounded-well bg-paper-2 border border-rule text-xs text-ink focus:outline-none focus:border-accent"
                 />
               </div>
               <div>
-                <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">PAYLOAD EXCERPT</label>
+                <label className="block text-xs text-ink-muted mb-1.5">Payload excerpt</label>
                 <textarea
                   rows={3}
                   value={emailBody}
                   onChange={(e) => setEmailBody(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101418] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                  className="w-full px-3.5 py-2.5 rounded-well bg-paper-2 border border-rule text-xs font-mono text-ink focus:outline-none focus:border-accent"
                 />
               </div>
               <button
                 onClick={handleInjectEmail}
                 disabled={loadingEmail}
-                className="w-full py-3 rounded-full bg-[#48B9AD] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full kiln-btn-primary text-xs cursor-pointer disabled:opacity-50"
               >
                 {loadingEmail ? <RotateCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-                <span>{loadingEmail ? 'Polling IMAP...' : 'Poll & Inject Phishing Envelope'}</span>
+                <span>{loadingEmail ? 'Polling IMAP…' : 'Poll and inject phishing envelope'}</span>
               </button>
             </div>
           )}
@@ -217,21 +213,21 @@ export const Integrations: React.FC = () => {
           {activeConduit === 'syslog' && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-mono text-[#8E9B99] mb-1.5">EDGE PROXY SYSLOG BUFFER</label>
+                <label className="block text-xs text-ink-muted mb-1.5">Edge proxy syslog buffer</label>
                 <textarea
                   rows={4}
                   value={logLine}
                   onChange={(e) => setLogLine(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101418] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                  className="w-full px-3.5 py-2.5 rounded-well bg-paper-2 border border-rule text-xs font-mono text-ink focus:outline-none focus:border-accent"
                 />
               </div>
               <button
                 onClick={handleSimulateBurst}
                 disabled={loadingBurst}
-                className="w-full py-3 rounded-full bg-[#48B9AD] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full kiln-btn-primary text-xs cursor-pointer disabled:opacity-50"
               >
                 <RotateCw className={`w-3.5 h-3.5 ${loadingBurst ? 'animate-spin' : ''}`} />
-                <span>{loadingBurst ? 'Injecting Burst...' : 'Simulate 20-Packet Anomaly Burst'}</span>
+                <span>{loadingBurst ? 'Injecting burst…' : 'Simulate 20-packet anomaly burst'}</span>
               </button>
             </div>
           )}
@@ -243,27 +239,27 @@ export const Integrations: React.FC = () => {
                   value={nvdCveInput}
                   onChange={(e) => setNvdCveInput(e.target.value)}
                   placeholder="CVE-YYYY-NNNNN"
-                  className="flex-1 px-4 py-2.5 rounded-full bg-[#101418] border border-white/10 text-xs font-mono text-[#ECEBE4] focus:outline-none focus:border-[#48B9AD]"
+                  className="flex-1 px-4 py-2.5 rounded-full bg-paper-2 border border-rule text-xs font-mono text-ink focus:outline-none focus:border-accent"
                 />
                 <button
                   onClick={handleQueryNvd}
                   disabled={nvdQuerying}
-                  className="px-5 py-2.5 rounded-full bg-[#ECEBE4] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs flex items-center gap-2 cursor-pointer"
+                  className="kiln-btn-primary text-xs cursor-pointer"
                 >
                   <Search className="w-3.5 h-3.5" />
-                  <span>{nvdQuerying ? 'Syncing...' : 'Sync'}</span>
+                  <span>{nvdQuerying ? 'Syncing…' : 'Sync'}</span>
                 </button>
               </div>
 
               {nvdResult && (
-                <div className="border-t border-white/10 pt-4 space-y-2">
+                <div className="border-t border-rule pt-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-sm font-semibold text-[#ECEBE4]">{nvdResult.cve_id}</span>
-                    <span className="font-mono text-xs text-[#D75C60]">
-                      CVSS {nvdResult.cvss_score} · {nvdResult.severity}
+                    <span className="font-mono text-sm font-medium text-ink">{nvdResult.cve_id}</span>
+                    <span className="font-mono text-xs text-obsidian-red">
+                      CVSS {nvdResult.cvss_score} ({nvdResult.severity})
                     </span>
                   </div>
-                  <p className="text-xs text-[#C8D0CE] leading-relaxed">{nvdResult.description}</p>
+                  <p className="text-xs text-ink-2 leading-relaxed">{nvdResult.description}</p>
                 </div>
               )}
             </div>
@@ -271,32 +267,29 @@ export const Integrations: React.FC = () => {
         </div>
 
         {/* ── RIGHT COLUMN: LIVE TELEMETRY CHRONOLOGY ── */}
-        <div className="lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-12">
-          <div className="flex items-center justify-between pb-4 border-b border-white/10">
-            <span className="text-xs font-mono tracking-[0.2em] text-[#8E9B99]">
-              LIVE INGESTION CHRONOLOGY
+        <div className="lg:col-span-7 lg:border-l lg:border-rule lg:pl-12">
+          <div className="flex items-center justify-between pb-4 border-b border-rule">
+            <span className="text-sm font-medium text-ink">
+              Ingestion chronology
             </span>
-            <span className="text-xs font-mono text-[#48B9AD]">{activityLogs.length} events</span>
+            <span className="text-xs font-mono text-obsidian-teal">{activityLogs.length} events</span>
           </div>
 
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-rule">
             {activityLogs.map((entry, idx) => {
-              const levelColor =
+              const levelClass =
                 entry.level === 'CRIT'
-                  ? '#D75C60'
+                  ? 'text-obsidian-red'
                   : entry.level === 'WARN'
-                  ? '#D59A54'
-                  : '#48B9AD';
+                  ? 'text-obsidian-amber'
+                  : 'text-obsidian-teal';
               return (
                 <div key={idx} className="py-4 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5">
-                  <span className="font-mono text-xs text-[#5C6A68] shrink-0">{entry.timestamp}</span>
-                  <span
-                    className="font-mono text-[11px] font-semibold shrink-0 w-16"
-                    style={{ color: levelColor }}
-                  >
+                  <span className="font-mono text-xs text-ink-muted shrink-0">{entry.timestamp}</span>
+                  <span className={`font-mono text-xs font-medium shrink-0 w-16 ${levelClass}`}>
                     {entry.source}
                   </span>
-                  <p className="text-sm text-[#C8D0CE] leading-relaxed">{entry.message}</p>
+                  <p className="text-sm text-ink-2 leading-relaxed">{entry.message}</p>
                 </div>
               );
             })}

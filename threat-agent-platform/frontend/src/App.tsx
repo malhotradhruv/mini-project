@@ -12,6 +12,7 @@ import Integrations from './pages/Integrations';
 import BenchmarksPage from './pages/BenchmarksPage';
 import Incidents from './pages/Incidents';
 import Login from './pages/Login';
+import AdminLogin from './pages/AdminLogin';
 
 export default function App() {
   useEffect(() => {
@@ -39,7 +40,7 @@ export default function App() {
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
-          <div className="min-h-screen w-full bg-[#0B0E11] text-[#ECEBE4] font-sans antialiased selection:bg-[#48B9AD]/25 selection:text-[#7CE8DF]">
+          <div className="min-h-dvh w-full bg-[var(--color-paper)] text-[var(--color-ink)] font-sans antialiased">
             <main className="w-full min-h-screen">
               <Routes>
                 {/* Cinematic Scroll-Storytelling Entry */}
@@ -47,6 +48,8 @@ export default function App() {
 
                 {/* Authentication */}
                 <Route path="/login" element={<Login />} />
+                <Route path="/admin/login" element={<AdminLogin />} />
+                <Route path="/admin" element={<AdminLogin />} />
 
                 {/* 1. Security Overview (Asymmetric Editorial Horizon) */}
                 <Route path="/overview" element={<OverviewPage />} />

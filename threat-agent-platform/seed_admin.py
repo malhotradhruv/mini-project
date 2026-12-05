@@ -21,11 +21,11 @@ for d in [current_dir, sub_dir, parent_dir, os.path.join(parent_dir, "threat-age
 # Resolve persistent database path to canonical location
 if not os.getenv("DB_PATH"):
     if os.path.exists(os.path.join(sub_dir, "data")):
-        os.environ["DB_PATH"] = os.path.join(sub_dir, "data", "sentinel_soc.db")
+        os.environ["DB_PATH"] = os.path.join(sub_dir, "data", "quad_soc.db")
     elif os.path.exists(os.path.join(current_dir, "data")):
-        os.environ["DB_PATH"] = os.path.join(current_dir, "data", "sentinel_soc.db")
+        os.environ["DB_PATH"] = os.path.join(current_dir, "data", "quad_soc.db")
     elif os.path.exists(os.path.join(parent_dir, "threat-agent-platform", "data")):
-        os.environ["DB_PATH"] = os.path.join(parent_dir, "threat-agent-platform", "data", "sentinel_soc.db")
+        os.environ["DB_PATH"] = os.path.join(parent_dir, "threat-agent-platform", "data", "quad_soc.db")
 
 from src.db.session import init_db, async_session
 from src.db.models import User

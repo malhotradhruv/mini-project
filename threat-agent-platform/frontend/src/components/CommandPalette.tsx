@@ -185,17 +185,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#101316]/75 backdrop-blur-sm flex items-start justify-center pt-20 p-4"
+      className="fixed inset-0 z-50 bg-paper/85 flex items-start justify-center pt-20 p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-[#151B1F] border border-[#28353D] rounded-xl shadow-obsidianLg overflow-hidden flex flex-col font-sans animate-in fade-in zoom-in-95 duration-100"
+        className="w-full max-w-xl bg-paper-2 border border-rule rounded-well overflow-hidden flex flex-col font-sans"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#28353D]">
-          <Search className="w-4 h-4 text-[#77968A] flex-shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-rule">
+          <Search className="w-4 h-4 text-ink-muted flex-shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -204,10 +204,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Type a command or jump to page..."
-            className="w-full bg-transparent text-[#E7E5DE] text-sm font-sans placeholder:text-[#657370] focus:outline-none"
+            placeholder="Type a command or jump to page…"
+            className="w-full bg-transparent text-ink text-sm font-sans placeholder:text-ink-muted focus:outline-none"
           />
-          <kbd className="px-1.5 py-0.5 rounded bg-[#1B2428] border border-[#28353D] text-[10px] font-mono text-[#9BA6A3]">
+          <kbd className="px-1.5 py-0.5 rounded bg-paper-3 border border-rule text-xs font-mono text-ink-muted">
             ESC
           </kbd>
         </div>
@@ -215,7 +215,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         {/* Results List */}
         <div className="max-h-80 overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#9BA6A3] font-sans">
+            <div className="p-8 text-center text-xs text-ink-muted font-sans">
               No results matching "{query}"
             </div>
           ) : (
@@ -228,16 +228,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                   key={cmd.id}
                   onClick={() => cmd.action()}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-xs transition-colors cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-well text-left text-xs transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#1B2428] text-[#48B9AD] border border-[#28353D]'
-                      : 'text-[#E7E5DE] hover:bg-[#1B2428]/60'
+                      ? 'bg-paper-3 text-obsidian-teal border border-rule'
+                      : 'text-ink hover:bg-paper-3'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={`p-1.5 rounded-md ${
-                        isSelected ? 'bg-[#48B9AD] text-[#101316]' : 'bg-[#1B2428] text-[#77968A]'
+                        isSelected ? 'bg-accent text-accent-ink' : 'bg-paper-3 text-ink-muted'
                       }`}
                     >
                       <IconComponent className="w-3.5 h-3.5" />
@@ -246,11 +246,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                   </div>
 
                   <div className="flex items-center gap-2 flex-shrink-0 ml-3">
-                    <span className="text-[10px] text-[#9BA6A3] bg-[#101316] border border-[#28353D] px-1.5 py-0.5 rounded font-mono">
+                    <span className="text-xs text-ink-muted bg-paper border border-rule px-1.5 py-0.5 rounded">
                       {cmd.category}
                     </span>
                     {cmd.shortcut && (
-                      <kbd className="text-[10px] font-mono text-[#48B9AD] bg-[#101316] border border-[#28353D] px-1.5 py-0.5 rounded">
+                      <kbd className="text-xs font-mono text-obsidian-teal bg-paper border border-rule px-1.5 py-0.5 rounded">
                         {cmd.shortcut}
                       </kbd>
                     )}
@@ -262,13 +262,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         </div>
 
         {/* Footer info */}
-        <div className="px-4 py-2.5 border-t border-[#28353D] bg-[#101316] flex items-center justify-between text-[11px] text-[#9BA6A3] font-sans">
+        <div className="px-4 py-2.5 border-t border-rule bg-paper flex items-center justify-between text-xs text-ink-muted font-sans">
           <div className="flex items-center gap-3">
-            <span>↑↓ Navigate</span>
-            <span>↵ Select</span>
+            <span>Navigate</span>
+            <span>Select</span>
             <span>ESC Close</span>
           </div>
-          <span className="font-semibold text-[#E7E5DE] font-display">Sentinel // Obsidian Intelligence</span>
+          <span className="font-medium text-ink font-display">Quad Threat Intelligence</span>
         </div>
       </div>
     </div>

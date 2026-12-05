@@ -34,137 +34,136 @@ import {
   Crosshair,
 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
-import CyberThreatGlobe from '../components/CyberThreatGlobe';
 import MitreMatrixModal from '../components/MitreMatrixModal';
 import cyberAudio from '../utils/CyberSoundEngine';
 
 // ── Obsidian Intelligence Custom ReactFlow Nodes ──────────────────────────────
 
 const VectorNode = ({ data }: { data: any }) => (
-  <div className="px-4 py-3.5 rounded-xl border border-[#D59A54]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#D59A54] transition-all">
-    <Handle type="target" position={Position.Top} className="!bg-[#D59A54] !w-2.5 !h-2.5 !border-0" />
-    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
-      <div className="p-1.5 rounded-lg bg-[#D59A54]/15 text-[#D59A54]">
+  <div className="px-4 py-3.5 rounded-well border border-rule bg-paper-2 text-ink min-w-[260px] hover:border-obsidian-amber transition-colors">
+    <Handle type="target" position={Position.Top} className="!bg-obsidian-amber !w-2.5 !h-2.5 !border-0" />
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-rule mb-2.5">
+      <div className="p-1.5 rounded-well bg-paper-3 text-obsidian-amber">
         <Mail className="w-4 h-4" />
       </div>
       <div>
-        <span className="text-[10px] font-mono text-[#D59A54] font-semibold tracking-wider block">
-          INGRESS VECTOR
+        <span className="text-xs text-obsidian-amber block">
+          Ingress vector
         </span>
-        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'Spearphishing Email'}</span>
+        <span className="text-xs font-medium text-ink font-display">{data.label || 'Spearphishing Email'}</span>
       </div>
     </div>
-    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+    <div className="text-xs text-ink-muted space-y-1.5">
       <div className="flex justify-between">
-        <span className="text-[#657370]">Domain:</span>
-        <span className="text-[#E7E5DE] truncate max-w-[160px]">{data.domain || 'legit-payroll.com'}</span>
+        <span>Domain:</span>
+        <span className="font-mono text-ink truncate max-w-[160px]">{data.domain || 'legit-payroll.com'}</span>
       </div>
       <div className="flex justify-between">
-        <span className="text-[#657370]">Payload:</span>
-        <span className="text-[#D59A54] truncate max-w-[160px]">{data.payload || 'payroll_q3.xlsm'}</span>
+        <span>Payload:</span>
+        <span className="font-mono text-obsidian-amber truncate max-w-[160px]">{data.payload || 'payroll_q3.xlsm'}</span>
       </div>
-      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
-        <span className="text-[#657370]">Agent:</span>
-        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      <div className="flex justify-between pt-1 border-t border-rule">
+        <span>Agent:</span>
+        <span className="text-obsidian-teal font-medium">{data.agent}</span>
       </div>
     </div>
-    <Handle type="source" position={Position.Bottom} className="!bg-[#D59A54] !w-2.5 !h-2.5 !border-0" />
+    <Handle type="source" position={Position.Bottom} className="!bg-obsidian-amber !w-2.5 !h-2.5 !border-0" />
   </div>
 );
 
 const ThreatActorNode = ({ data }: { data: any }) => (
-  <div className="px-4 py-3.5 rounded-xl border border-[#D75C60]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#D75C60] transition-all">
-    <Handle type="target" position={Position.Top} className="!bg-[#D75C60] !w-2.5 !h-2.5 !border-0" />
-    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
-      <div className="p-1.5 rounded-lg bg-[#D75C60]/15 text-[#D75C60]">
+  <div className="px-4 py-3.5 rounded-well border border-rule bg-paper-2 text-ink min-w-[260px] hover:border-obsidian-red transition-colors">
+    <Handle type="target" position={Position.Top} className="!bg-obsidian-red !w-2.5 !h-2.5 !border-0" />
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-rule mb-2.5">
+      <div className="p-1.5 rounded-well bg-paper-3 text-obsidian-red">
         <Zap className="w-4 h-4" />
       </div>
       <div>
-        <span className="text-[10px] font-mono text-[#D75C60] font-semibold tracking-wider block">
-          ADVERSARY C2 INFRASTRUCTURE
+        <span className="text-xs text-obsidian-red block">
+          Adversary C2 infrastructure
         </span>
-        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'Staging C2 Server'}</span>
+        <span className="text-xs font-medium text-ink font-display">{data.label || 'Staging C2 Server'}</span>
       </div>
     </div>
-    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+    <div className="text-xs text-ink-muted space-y-1.5">
       <div className="flex justify-between">
-        <span className="text-[#657370]">C2 Host:</span>
-        <span className="text-[#D75C60] font-bold">{data.ip || '198.51.100.44'}</span>
+        <span>C2 Host:</span>
+        <span className="font-mono text-obsidian-red font-medium">{data.ip || '198.51.100.44'}</span>
       </div>
       <div className="flex justify-between">
-        <span className="text-[#657370]">Target:</span>
-        <span className="text-[#E7E5DE]">{data.target || '192.168.1.105'}</span>
+        <span>Target:</span>
+        <span className="font-mono text-ink">{data.target || '192.168.1.105'}</span>
       </div>
-      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
-        <span className="text-[#657370]">Agent:</span>
-        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      <div className="flex justify-between pt-1 border-t border-rule">
+        <span>Agent:</span>
+        <span className="text-obsidian-teal font-medium">{data.agent}</span>
       </div>
     </div>
-    <Handle type="source" position={Position.Bottom} className="!bg-[#D75C60] !w-2.5 !h-2.5 !border-0" />
+    <Handle type="source" position={Position.Bottom} className="!bg-obsidian-red !w-2.5 !h-2.5 !border-0" />
   </div>
 );
 
 const CveNode = ({ data }: { data: any }) => (
-  <div className="px-4 py-3.5 rounded-xl border border-[#77968A]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#77968A] transition-all">
-    <Handle type="target" position={Position.Top} className="!bg-[#77968A] !w-2.5 !h-2.5 !border-0" />
-    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
-      <div className="p-1.5 rounded-lg bg-[#77968A]/15 text-[#77968A]">
+  <div className="px-4 py-3.5 rounded-well border border-rule bg-paper-2 text-ink min-w-[260px] hover:border-obsidian-sage transition-colors">
+    <Handle type="target" position={Position.Top} className="!bg-obsidian-sage !w-2.5 !h-2.5 !border-0" />
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-rule mb-2.5">
+      <div className="p-1.5 rounded-well bg-paper-3 text-obsidian-sage">
         <ShieldAlert className="w-4 h-4" />
       </div>
       <div>
-        <span className="text-[10px] font-mono text-[#77968A] font-semibold tracking-wider block">
-          EXPLOITED VULNERABILITY
+        <span className="text-xs text-obsidian-sage block">
+          Exploited vulnerability
         </span>
-        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'CVE-2021-41773'}</span>
+        <span className="text-xs font-medium text-ink font-display">{data.label || 'CVE-2021-41773'}</span>
       </div>
     </div>
-    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+    <div className="text-xs text-ink-muted space-y-1.5">
       <div className="flex justify-between">
-        <span className="text-[#657370]">CVSS 3.1:</span>
-        <span className="text-[#D75C60] font-bold">9.8 Critical</span>
+        <span>CVSS 3.1:</span>
+        <span className="font-mono text-obsidian-red font-medium">9.8 Critical</span>
       </div>
       <div className="flex justify-between">
-        <span className="text-[#657370]">Service:</span>
-        <span className="text-[#E7E5DE] truncate max-w-[160px]">{data.service || 'Apache 2.4.49'}</span>
+        <span>Service:</span>
+        <span className="font-mono text-ink truncate max-w-[160px]">{data.service || 'Apache 2.4.49'}</span>
       </div>
-      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
-        <span className="text-[#657370]">Agent:</span>
-        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      <div className="flex justify-between pt-1 border-t border-rule">
+        <span>Agent:</span>
+        <span className="text-obsidian-teal font-medium">{data.agent}</span>
       </div>
     </div>
-    <Handle type="source" position={Position.Bottom} className="!bg-[#77968A] !w-2.5 !h-2.5 !border-0" />
+    <Handle type="source" position={Position.Bottom} className="!bg-obsidian-sage !w-2.5 !h-2.5 !border-0" />
   </div>
 );
 
 const HostNode = ({ data }: { data: any }) => (
-  <div className="px-4 py-3.5 rounded-xl border border-[#48B9AD]/40 bg-[#151B1F] text-[#E7E5DE] min-w-[260px] shadow-obsidianMd hover:border-[#48B9AD] transition-all">
-    <Handle type="target" position={Position.Top} className="!bg-[#48B9AD] !w-2.5 !h-2.5 !border-0" />
-    <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#28353D] mb-2.5">
-      <div className="p-1.5 rounded-lg bg-[#48B9AD]/15 text-[#48B9AD]">
+  <div className="px-4 py-3.5 rounded-well border border-rule bg-paper-2 text-ink min-w-[260px] hover:border-accent transition-colors">
+    <Handle type="target" position={Position.Top} className="!bg-accent !w-2.5 !h-2.5 !border-0" />
+    <div className="flex items-center gap-2.5 pb-2.5 border-b border-rule mb-2.5">
+      <div className="p-1.5 rounded-well bg-paper-3 text-obsidian-teal">
         <Server className="w-4 h-4" />
       </div>
       <div>
-        <span className="text-[10px] font-mono text-[#48B9AD] font-semibold tracking-wider block">
-          COMPROMISED HOST
+        <span className="text-xs text-obsidian-teal block">
+          Compromised host
         </span>
-        <span className="text-xs font-bold text-[#E7E5DE] font-display">{data.label || 'edge-proxy-01'}</span>
+        <span className="text-xs font-medium text-ink font-display">{data.label || 'edge-proxy-01'}</span>
       </div>
     </div>
-    <div className="text-[11px] font-mono text-[#9BA6A3] space-y-1.5">
+    <div className="text-xs text-ink-muted space-y-1.5">
       <div className="flex justify-between">
-        <span className="text-[#657370]">Internal IP:</span>
-        <span className="text-[#48B9AD] font-bold">{data.ip || '192.168.1.105'}</span>
+        <span>Internal IP:</span>
+        <span className="font-mono text-obsidian-teal font-medium">{data.ip || '192.168.1.105'}</span>
       </div>
       <div className="flex justify-between">
-        <span className="text-[#657370]">Privilege:</span>
-        <span className="text-[#D75C60] font-semibold">Root Injected</span>
+        <span>Privilege:</span>
+        <span className="text-obsidian-red font-medium">Root Injected</span>
       </div>
-      <div className="flex justify-between pt-1 border-t border-[#28353D]/60">
-        <span className="text-[#657370]">Agent:</span>
-        <span className="text-[#48B9AD] font-semibold">{data.agent}</span>
+      <div className="flex justify-between pt-1 border-t border-rule">
+        <span>Agent:</span>
+        <span className="text-obsidian-teal font-medium">{data.agent}</span>
       </div>
     </div>
-    <Handle type="source" position={Position.Bottom} className="!bg-[#48B9AD] !w-2.5 !h-2.5 !border-0" />
+    <Handle type="source" position={Position.Bottom} className="!bg-accent !w-2.5 !h-2.5 !border-0" />
   </div>
 );
 
@@ -179,7 +178,7 @@ const INITIAL_NODES: Node[] = [
   {
     id: '1',
     type: 'vector',
-    position: { x: 40, y: 50 },
+    position: { x: 40, y: 40 },
     data: {
       label: 'Spearphishing Email',
       domain: 'legit-payroll-portal.com',
@@ -192,7 +191,7 @@ const INITIAL_NODES: Node[] = [
   {
     id: '2',
     type: 'actor',
-    position: { x: 380, y: 50 },
+    position: { x: 420, y: 40 },
     data: {
       label: 'Adversary C2 Server',
       ip: '198.51.100.44:443',
@@ -205,7 +204,7 @@ const INITIAL_NODES: Node[] = [
   {
     id: '3',
     type: 'cve',
-    position: { x: 40, y: 280 },
+    position: { x: 40, y: 310 },
     data: {
       label: 'CVE-2021-41773',
       service: 'Apache httpd 2.4.49',
@@ -217,7 +216,7 @@ const INITIAL_NODES: Node[] = [
   {
     id: '4',
     type: 'host',
-    position: { x: 380, y: 280 },
+    position: { x: 420, y: 310 },
     data: {
       label: 'edge-proxy-01',
       ip: '192.168.1.105',
@@ -258,7 +257,7 @@ export default function Topology() {
   const navigate = useNavigate();
   const { showToast } = useToast();
 
-  const [viewMode, setViewMode] = useState<'graph' | 'globe'>('graph');
+  const [viewMode, setViewMode] = useState<'graph' | 'matrix'>('graph');
   const [nodes, , onNodesChange] = useNodesState(INITIAL_NODES);
   const [edges, , onEdgesChange] = useEdgesState(INITIAL_EDGES);
   const [selectedNode, setSelectedNode] = useState<any | null>(INITIAL_NODES[0]);
@@ -292,56 +291,29 @@ export default function Topology() {
   };
 
   return (
-    <div className="relative h-screen w-full bg-[#0B0E11] text-[#ECEBE4] overflow-hidden">
-      {/* ── FULL-BLEED VISUALIZATION CANVAS ── */}
-      <div className="absolute inset-0 w-full h-full">
-        {viewMode === 'globe' ? (
-          <CyberThreatGlobe />
-        ) : (
-          <ReactFlow
-            nodes={nodes}
-            edges={edges}
-            onNodesChange={onNodesChange}
-            onEdgesChange={onEdgesChange}
-            nodeTypes={nodeTypes}
-            onNodeClick={onNodeClick}
-            fitView
-            className="bg-[#0B0E11]"
-          >
-            <Background color="#1E2830" gap={32} size={1} style={{ opacity: 0.65 }} />
-            <Controls className="!bottom-24 !left-6" />
-            <MiniMap
-              nodeColor="#48B9AD"
-              className="!bottom-24 !right-6 !bg-[#101418]/90 !border-white/10 !rounded-xl"
-              maskColor="rgba(11, 14, 17, 0.85)"
-            />
-          </ReactFlow>
-        )}
-      </div>
-
-      {/* ── FLOATING HEADER & MODE CONTROLS ── */}
-      <header className="fixed top-0 left-0 right-0 z-20 px-6 sm:px-10 pt-6 flex flex-wrap items-center justify-between gap-4 pointer-events-none">
-        <div className="pointer-events-auto">
-          <div className="flex items-center gap-2.5 text-xs font-mono text-[#7CE8DF]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#7CE8DF] animate-pulse" />
-            <span>{incidentId} · 4 NODES · 3 VECTORS</span>
+    <div className="h-dvh w-full bg-paper text-ink flex flex-col overflow-hidden">
+      {/* ── NON-OVERLAPPING TOP HEADER ── */}
+      <header className="shrink-0 z-20 px-6 sm:px-8 py-4 bg-paper-2 border-b border-rule flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div className="text-xs text-ink-muted num">
+            {incidentId} (4 nodes, 3 vectors)
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#ECEBE4] mt-0.5">
+          <h1 className="font-display text-2xl font-medium text-ink mt-0.5">
             Threat Intelligence
           </h1>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-2.5">
-          <div className="floating-glass rounded-full p-1 flex items-center gap-1">
+        <div className="flex items-center gap-2.5">
+          <div className="bg-paper border border-rule rounded-full p-1 flex items-center gap-1">
             <button
               onClick={() => {
                 cyberAudio.tactileClick();
                 setViewMode('graph');
               }}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
                 viewMode === 'graph'
-                  ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
-                  : 'text-[#8E9B99] hover:text-[#ECEBE4]'
+                  ? 'bg-accent text-accent-ink font-medium'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Attack Graph
@@ -349,15 +321,15 @@ export default function Topology() {
             <button
               onClick={() => {
                 cyberAudio.tactileClick();
-                setViewMode('globe');
+                setViewMode('matrix');
               }}
-              className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer ${
-                viewMode === 'globe'
-                  ? 'bg-[#ECEBE4] text-[#0B0E11] font-semibold'
-                  : 'text-[#8E9B99] hover:text-[#ECEBE4]'
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
+                viewMode === 'matrix'
+                  ? 'bg-accent text-accent-ink font-medium'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
-              3D Ballistic Radar
+              Entity Matrix
             </button>
           </div>
 
@@ -366,95 +338,142 @@ export default function Topology() {
               cyberAudio.tactileClick();
               setShowMitreModal(true);
             }}
-            className="floating-glass px-4 py-2 rounded-full text-xs font-medium text-[#ECEBE4] hover:border-[#48B9AD]/50 flex items-center gap-2 transition-all cursor-pointer"
+            className="kiln-btn-ghost !min-h-[38px] !px-4 text-xs flex items-center gap-2 cursor-pointer"
           >
-            <Layers className="w-3.5 h-3.5 text-[#7CE8DF]" />
+            <Layers className="w-3.5 h-3.5 text-obsidian-teal" />
             <span className="hidden sm:inline">MITRE ATT&CK</span>
           </button>
         </div>
       </header>
 
-      {/* ── FLOATING CONTEXTUAL NODE INSPECTOR ── */}
-      {selectedNode && (
-        <aside className="fixed right-4 top-20 bottom-24 w-[calc(100vw-2rem)] sm:w-96 z-30 floating-glass rounded-2xl p-6 flex flex-col justify-between overflow-y-auto">
-          <div className="space-y-5">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#48B9AD] animate-pulse" />
-                <span className="text-[11px] font-mono text-[#7CE8DF] tracking-wider">
-                  NODE TELEMETRY
-                </span>
-              </div>
-              <button
-                onClick={() => setSelectedNode(null)}
-                className="w-7 h-7 rounded-full hover:bg-white/10 text-[#8E9B99] hover:text-[#ECEBE4] flex items-center justify-center transition-colors cursor-pointer"
-                title="Close Inspector (ESC)"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-semibold text-[#ECEBE4] tracking-tight font-display">
-                {selectedNode.data?.label}
-              </h3>
-              <p className="text-sm text-[#C8D0CE] mt-2 leading-relaxed font-light">
-                {selectedNode.data?.details}
-              </p>
-            </div>
-
-            <div className="border-t border-white/10 pt-4 text-xs space-y-2.5 text-[#8E9B99] font-mono">
-              <div className="flex justify-between">
-                <span>Investigator</span>
-                <span className="text-[#48B9AD] font-semibold">{selectedNode.data?.agent}</span>
-              </div>
-              {selectedNode.data?.ip && (
-                <div className="flex justify-between">
-                  <span>Host Target</span>
-                  <span className="text-[#ECEBE4]">{selectedNode.data?.ip}</span>
+      {/* ── MAIN WORKSPACE: CANVAS + DOCKED INSPECTOR ── */}
+      <div className="flex-1 min-h-0 flex">
+        <div className="flex-1 min-w-0 relative">
+          {viewMode === 'matrix' ? (
+            <div className="h-full w-full overflow-y-auto py-8 pb-28 px-6 sm:px-10 bg-paper">
+              <div className="max-w-5xl mx-auto kiln-well overflow-hidden">
+                <div className="px-6 py-4 border-b border-rule flex items-center justify-between">
+                  <h2 className="font-display text-xl text-ink">Extracted entity matrix</h2>
+                  <span className="text-xs text-ink-muted num">{nodes.length} nodes</span>
                 </div>
-              )}
-            </div>
-
-            {selectedNode.data?.ioc && (
-              <div className="space-y-2 border-t border-white/10 pt-4">
-                <span className="text-[11px] font-mono text-[#8E9B99] uppercase tracking-wider block">
-                  Discovered Indicators
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {selectedNode.data.ioc.map((item: string, idx: number) => (
+                <div className="divide-y divide-rule">
+                  {nodes.map((n) => (
                     <button
-                      key={idx}
-                      onClick={() => handleCopyIoc(item)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[#ECEBE4] cursor-pointer transition-colors"
+                      key={n.id}
+                      type="button"
+                      onClick={() => setSelectedNode(n)}
+                      className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-paper-3 transition-colors cursor-pointer"
                     >
-                      <span className="truncate max-w-[200px]">{item}</span>
-                      {copiedIoc === item ? (
-                        <Check className="w-3 h-3 text-[#48B9AD]" />
-                      ) : (
-                        <Copy className="w-3 h-3 text-[#8E9B99]" />
-                      )}
+                      <div>
+                        <div className="text-sm font-medium text-ink">{String(n.data?.label || n.id)}</div>
+                        <div className="text-xs text-ink-muted mt-0.5">{String(n.data?.agent || '')}</div>
+                      </div>
+                      <span className="text-xs font-mono text-obsidian-teal">
+                        {Array.isArray(n.data?.ioc) ? String(n.data.ioc[0] || n.id) : n.id}
+                      </span>
                     </button>
                   ))}
                 </div>
               </div>
-            )}
-          </div>
-
-          <div className="pt-4 border-t border-white/10 mt-6">
-            <button
-              onClick={() => {
-                showToast('success', 'Context Transferred', 'Opening node in Spatial Investigation');
-                navigate('/investigate');
-              }}
-              className="w-full py-3 rounded-full bg-[#ECEBE4] hover:bg-[#7CE8DF] text-[#0B0E11] font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+            </div>
+          ) : (
+            <ReactFlow
+              nodes={nodes}
+              edges={edges}
+              onNodesChange={onNodesChange}
+              onEdgesChange={onEdgesChange}
+              nodeTypes={nodeTypes}
+              onNodeClick={onNodeClick}
+              fitView
+              fitViewOptions={{ padding: 0.25 }}
+              className="bg-paper"
             >
-              <span>Pivot to Spatial Investigation</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </aside>
-      )}
+              <Background color="var(--color-rule)" gap={28} size={1} />
+              <Controls className="!bottom-24 !left-5" />
+            </ReactFlow>
+          )}
+        </div>
+
+        {/* ── DOCKED CONTEXTUAL NODE INSPECTOR (NO OVERLAP) ── */}
+        {selectedNode && (
+          <aside className="w-80 lg:w-96 shrink-0 border-l border-rule bg-paper-2 p-6 pb-24 flex flex-col justify-between overflow-y-auto">
+            <div className="space-y-5">
+              <div className="flex items-center justify-between border-b border-rule pb-3.5">
+                <span className="text-xs font-medium text-obsidian-teal">
+                  Node telemetry
+                </span>
+                <button
+                  onClick={() => setSelectedNode(null)}
+                  aria-label="Close inspector"
+                  className="w-7 h-7 rounded-full hover:bg-paper-3 text-ink-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
+                  title="Close Inspector (ESC)"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-medium text-ink font-display">
+                  {selectedNode.data?.label}
+                </h3>
+                <p className="text-sm text-ink-2 mt-2 leading-relaxed">
+                  {selectedNode.data?.details}
+                </p>
+              </div>
+
+              <div className="border-t border-rule pt-4 text-xs space-y-2.5 text-ink-muted">
+                <div className="flex justify-between">
+                  <span>Investigator</span>
+                  <span className="text-obsidian-teal font-medium">{selectedNode.data?.agent}</span>
+                </div>
+                {selectedNode.data?.ip && (
+                  <div className="flex justify-between">
+                    <span>Host target</span>
+                    <span className="text-ink font-mono">{selectedNode.data?.ip}</span>
+                  </div>
+                )}
+              </div>
+
+              {selectedNode.data?.ioc && (
+                <div className="space-y-2 border-t border-rule pt-4">
+                  <span className="text-xs font-medium text-ink-muted block">
+                    Discovered indicators
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedNode.data.ioc.map((item: string, idx: number) => (
+                      <button
+                        key={idx}
+                        onClick={() => handleCopyIoc(item)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper-3 hover:bg-paper border border-rule text-xs font-mono text-ink cursor-pointer transition-colors"
+                      >
+                        <span className="truncate max-w-[200px]">{item}</span>
+                        {copiedIoc === item ? (
+                          <Check className="w-3 h-3 text-obsidian-teal" />
+                        ) : (
+                          <Copy className="w-3 h-3 text-ink-muted" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="pt-4 border-t border-rule mt-6">
+              <button
+                onClick={() => {
+                  showToast('success', 'Context Transferred', 'Opening node in Threat Investigation');
+                  navigate('/investigate');
+                }}
+                className="w-full kiln-btn-primary text-xs whitespace-nowrap cursor-pointer"
+              >
+                <span>Open in investigation</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </aside>
+        )}
+      </div>
 
       {showMitreModal && <MitreMatrixModal isOpen={showMitreModal} onClose={() => setShowMitreModal(false)} />}
     </div>

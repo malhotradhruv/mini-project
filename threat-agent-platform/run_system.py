@@ -1,4 +1,4 @@
-"""Unified Zero-Config Platform Launcher for Sentinel-AI SOC Platform.
+"""Unified Zero-Config Platform Launcher for Quad SOC Platform.
 
 Coordinates:
 1. Automated DB verification and admin credential pre-seeding.
@@ -63,7 +63,7 @@ def resolve_project_paths():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Unified Sentinel SOC Platform Launcher")
+    parser = argparse.ArgumentParser(description="Unified Quad SOC Platform Launcher")
     parser.add_argument(
         "--check-only",
         action="store_true",
@@ -86,13 +86,13 @@ def main():
     backend_dir, frontend_dir = resolve_project_paths()
 
     print("=" * 80)
-    print("🛡️  INITIALIZING SENTINEL-AI ENTERPRISE SOC PLATFORM")
-    print("🛡️  SENTINEL-AI: UNIFIED ZERO-CONFIG PLATFORM LAUNCHER")
+    print("INITIALIZING QUAD ENTERPRISE SOC PLATFORM")
+    print("QUAD: UNIFIED ZERO-CONFIG PLATFORM LAUNCHER")
     print("=" * 80)
 
     # 1. Automatic pre-seeding and database initialization
     print("[*] Verifying database and credentials...")
-    db_path = backend_dir / "data" / "sentinel_soc.db"
+    db_path = backend_dir / "data" / "quad_soc.db"
     (backend_dir / "data").mkdir(parents=True, exist_ok=True)
 
     seed_script = backend_dir / "seed_admin.py"
@@ -123,7 +123,7 @@ def main():
     node_modules_dir = frontend_dir / "node_modules"
     if not node_modules_dir.exists():
         print("[*] Installing frontend dependencies (npm install)...")
-        subprocess.run(["npm", "install"], cwd=str(frontend_dir), shell=True, check=True)
+        subprocess.run(["npm", "install"], cwd=str(frontend_dir), shell=(sys.platform == "win32"), check=True)
         print("[✓] Frontend dependencies installed successfully.")
     else:
         print("[✓] Frontend dependencies verified.")
@@ -162,7 +162,7 @@ def main():
     frontend_proc = subprocess.Popen(
         ["npm", "run", "dev"],
         cwd=str(frontend_dir),
-        shell=True,
+        shell=(sys.platform == "win32"),
     )
 
     print("\n" + "=" * 80)

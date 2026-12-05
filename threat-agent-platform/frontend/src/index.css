@@ -1,33 +1,22 @@
+/* Hallmark · shape: Field Record · genre: modern-minimal · theme: Furrow (deal 2/3, seed quad-multi-agent-email-log-72bc·8f21266f·2026-12-04·r0) · redesign: full
+ * hero: Split Workbench · nav: top-bar + dock · footer: minimal-mast · imagery: Interactive Correlation Workbench · signature: Ruled manila workbench with moulded 6px keys and live entity intersection
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, swapped dark ember for Furrow light manila paper, near-black ink, and moulded 6px tangerine keys */
+/* Hallmark · dropped jumpToChapter, enterApp · user requested removing 3D scroll-storytelling chapters */
+@import "./tokens.css";
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+@import "./base.css";
 
 @layer base {
-  :root {
-    color-scheme: dark;
-    --sentinel-bg: #0B0E11;
-    --sentinel-bg-sub: #101418;
-    --sentinel-surface: #151B20;
-    --sentinel-border: #242F38;
-    --sentinel-text: #ECEBE4;
-    --sentinel-titanium: #C8D0CE;
-    --sentinel-muted: #8E9B99;
-    --sentinel-teal: #48B9AD;
-    --sentinel-cyan: #7CE8DF;
-    --sentinel-amber: #D59A54;
-    --sentinel-red: #D75C60;
-  }
-
   body {
-    background-color: #0B0E11;
-    color: #ECEBE4;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    min-height: 100dvh;
+    overflow-x: clip;
     position: relative;
-    letter-spacing: -0.014em;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   /* Lenis Smooth Scroll Base */
@@ -40,65 +29,107 @@
 
   /* Precision Scrollbar */
   ::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0B0E11;
+    background: var(--color-paper);
   }
   ::-webkit-scrollbar-thumb {
-    background: #242F38;
-    border-radius: 9999px;
+    background: var(--color-rule);
+    border-radius: var(--radius-pill);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #48B9AD;
+    background: var(--color-muted);
   }
 }
 
 @layer components {
   .editorial-hairline {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--color-rule);
+  }
+
+  .kiln-well {
+    background-color: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .kiln-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 48px;
+    padding-inline: var(--space-lg);
+    border-radius: var(--radius-pill);
+    border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 78%, var(--color-ink));
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-sheet) 35%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--color-ink) 12%, transparent);
+    transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .kiln-btn-primary:hover {
+    background-color: color-mix(in oklab, var(--color-accent) 90%, var(--color-ink));
+  }
+  .kiln-btn-primary:active,
+  .kiln-btn-ghost:active {
+    transform: translateY(1px);
+  }
+  .kiln-btn-primary:disabled,
+  .kiln-btn-ghost:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .kiln-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 48px;
+    padding-inline: var(--space-lg);
+    border-radius: var(--radius-pill);
+    border: var(--rule-hair) solid var(--color-rule);
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 var(--color-sheet), 0 1px 1px var(--color-rule);
+    transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  }
+  .kiln-btn-ghost:hover {
+    background-color: var(--color-paper-3);
+    border-color: var(--color-muted);
   }
 
   .floating-glass {
-    background-color: rgba(11, 14, 17, 0.78);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.85);
+    background-color: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
+    box-shadow: var(--shadow-card);
   }
 
-  /* React Flow High-Contrast Dark Controls */
+  /* React Flow Controls */
   .react-flow__controls {
-    background-color: rgba(16, 20, 24, 0.9) !important;
-    backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 0.75rem !important;
+    background-color: var(--color-paper-2) !important;
+    border: var(--rule-hair) solid var(--color-rule) !important;
+    border-radius: var(--radius-card) !important;
     overflow: hidden !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65) !important;
   }
   .react-flow__controls-button {
     background-color: transparent !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    fill: #8E9B99 !important;
-    color: #8E9B99 !important;
-    transition: all 0.2s ease !important;
+    border-bottom: var(--rule-hair) solid var(--color-rule) !important;
+    fill: var(--color-ink-2) !important;
+    color: var(--color-ink-2) !important;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out) !important;
   }
   .react-flow__controls-button:hover {
-    background-color: rgba(72, 185, 173, 0.12) !important;
-    fill: #7CE8DF !important;
+    background-color: var(--color-paper-3) !important;
+    fill: var(--color-ink) !important;
   }
   .react-flow__controls-button svg {
     fill: currentColor !important;
     stroke: currentColor !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
