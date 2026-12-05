@@ -291,7 +291,7 @@ export default function Topology() {
   };
 
   return (
-    <div className="h-dvh w-full bg-paper text-ink flex flex-col overflow-hidden">
+    <div className="h-dvh w-full bg-paper text-ink flex flex-col overflow-hidden pb-24">
       {/* ── NON-OVERLAPPING TOP HEADER ── */}
       <header className="shrink-0 z-20 px-6 sm:px-8 py-4 bg-paper-2 border-b border-rule flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -386,17 +386,18 @@ export default function Topology() {
               onNodeClick={onNodeClick}
               fitView
               fitViewOptions={{ padding: 0.25 }}
+              proOptions={{ hideAttribution: true }}
               className="bg-paper"
             >
               <Background color="var(--color-rule)" gap={28} size={1} />
-              <Controls className="!bottom-24 !left-5" />
+              <Controls className="!bottom-4 !left-4" />
             </ReactFlow>
           )}
         </div>
 
         {/* ── DOCKED CONTEXTUAL NODE INSPECTOR (NO OVERLAP) ── */}
         {selectedNode && (
-          <aside className="w-80 lg:w-96 shrink-0 border-l border-rule bg-paper-2 p-6 pb-24 flex flex-col justify-between overflow-y-auto">
+          <aside className="w-80 lg:w-96 shrink-0 border-l border-rule bg-paper-2 p-6 flex flex-col justify-between overflow-y-auto">
             <div className="space-y-5">
               <div className="flex items-center justify-between border-b border-rule pb-3.5">
                 <span className="text-xs font-medium text-obsidian-teal">

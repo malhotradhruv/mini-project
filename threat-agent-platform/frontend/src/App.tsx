@@ -5,7 +5,6 @@ import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import FloatingNav from './components/FloatingNav';
 import CinematicEntry from './pages/CinematicEntry';
-import OverviewPage from './pages/OverviewPage';
 import WarRoom from './pages/WarRoom';
 import Topology from './pages/Topology';
 import Integrations from './pages/Integrations';
@@ -51,10 +50,7 @@ export default function App() {
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/admin" element={<AdminLogin />} />
 
-                {/* 1. Security Overview (Asymmetric Editorial Horizon) */}
-                <Route path="/overview" element={<OverviewPage />} />
-
-                {/* 2. Spatial Investigation Canvas (Multi-Agent Swarm) */}
+                {/* 1. Spatial Investigation Canvas (Multi-Agent Swarm) */}
                 <Route path="/investigate" element={<WarRoom />} />
                 <Route path="/war-room" element={<WarRoom />} />
 

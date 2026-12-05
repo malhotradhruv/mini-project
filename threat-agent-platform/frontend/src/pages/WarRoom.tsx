@@ -360,8 +360,8 @@ export default function WarRoom() {
       </header>
 
       {/* ── MAIN WORKSPACE: ARENA + DOCKED INSPECTOR ── */}
-      <div className="flex-1 min-h-0 flex">
-        <div className="flex-1 min-w-0 flex flex-col justify-between pb-24 overflow-y-auto">
+      <div className="flex-1 min-h-0 flex pb-24">
+        <div className="flex-1 min-w-0 flex flex-col justify-between pb-4 overflow-y-auto">
           {/* ── CENTRAL INVESTIGATION ARENA ── */}
           <div className="flex-1 flex items-center justify-center px-4 py-4 min-h-[420px]">
             <div className="relative w-full max-w-2xl aspect-square max-h-[500px]">
@@ -501,7 +501,7 @@ export default function WarRoom() {
 
         {/* ── DOCKED CONTEXTUAL INSPECTOR (SIDE-BY-SIDE, ZERO OVERLAP) ── */}
         {drawerMode !== 'none' && (
-          <aside className="w-80 lg:w-96 shrink-0 border-l border-rule bg-paper-2 p-6 pb-24 flex flex-col justify-between overflow-y-auto">
+          <aside className="w-80 lg:w-96 shrink-0 border-l border-rule bg-paper-2 p-6 flex flex-col justify-between overflow-y-auto">
           <div>
             <div className="flex items-center justify-between pb-4 border-b border-rule mb-5">
               <span className="text-xs font-medium text-obsidian-teal">

@@ -49,18 +49,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
   const commands: CommandItem[] = [
     {
-      id: 'nav-overview',
-      title: 'Go to Overview & Telemetry',
-      category: 'Navigation',
-      icon: Shield,
-      shortcut: 'G O',
-      action: () => {
-        cyberAudio.tactileClick();
-        navigate('/overview');
-        onClose();
-      },
-    },
-    {
       id: 'nav-cinematic',
       title: 'Replay Cinematic Entry (The Pursuit of Intelligence)',
       category: 'Navigation',
