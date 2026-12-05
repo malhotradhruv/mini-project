@@ -23,7 +23,7 @@ from sqlalchemy import select
 from src.db.models import User
 from src.db.session import get_db
 
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "sentinel_soc_super_secret_key_2026")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY", "quad_soc_super_secret_key_2026")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "480"))
 

@@ -109,54 +109,60 @@ const MITRE_TACTIC_COLUMNS: { name: string; id: string; techniques: MitreTechniq
 ];
 
 interface MitreMatrixModalProps {
+  isOpen?: boolean;
   onClose: () => void;
 }
 
-export const MitreMatrixModal: React.FC<MitreMatrixModalProps> = ({ onClose }) => {
+export const MitreMatrixModal: React.FC<MitreMatrixModalProps> = ({ isOpen = true, onClose }) => {
   const [selectedTech, setSelectedTech] = useState<MitreTechniqueInfo | null>(
     MITRE_TACTIC_COLUMNS[0].techniques[0]
   );
 
   useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#101316]/80 backdrop-blur-sm flex items-center justify-center p-4 font-sans animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 bg-paper/90 flex items-center justify-center p-4 font-sans"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl bg-[#151B1F] border border-[#28353D] rounded-2xl shadow-obsidianLg overflow-hidden flex flex-col max-h-[88vh]"
+        className="w-full max-w-5xl bg-paper-2 border border-rule rounded-card overflow-hidden flex flex-col max-h-[88dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#28353D]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-rule">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-[#D75C60]/15 text-[#D75C60] border border-[#D75C60]/30">
-              <ShieldAlert className="w-5 h-5 stroke-[2.2]" />
+            <div className="p-2 rounded-well bg-paper-3 text-obsidian-red border border-rule">
+              <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-[#E7E5DE] font-display">
+              <div className="flex items-center gap-2.5">
+                <h3 className="text-base font-medium text-ink font-display">
                   MITRE ATT&CK Enterprise Matrix
                 </h3>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#D75C60]/15 text-[#D75C60] border border-[#D75C60]/30">
-                  7 Techniques Active
+                <span className="px-2 py-0.5 rounded-pill text-xs bg-paper-3 text-obsidian-red border border-rule num">
+                  7 active
                 </span>
               </div>
-              <span className="text-xs text-[#9BA6A3]">
-                Automated adversarial trajectory mapping synthesized by Sentinel-AI specialists
+              <span className="text-xs text-ink-muted">
+                Adversarial trajectory mapping synthesized by Quad specialists
               </span>
             </div>
           </div>
           <button
+            type="button"
+            aria-label="Close modal"
             onClick={onClose}
-            className="p-1.5 rounded-md text-[#9BA6A3] hover:text-[#E7E5DE] transition-colors cursor-pointer"
+            className="p-1.5 rounded-well text-ink-muted hover:text-ink transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -167,11 +173,11 @@ export const MitreMatrixModal: React.FC<MitreMatrixModalProps> = ({ onClose }) =
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3 min-w-[750px]">
             {MITRE_TACTIC_COLUMNS.map((col) => (
               <div key={col.id} className="space-y-2">
-                <div className="p-2.5 rounded-xl bg-[#101316] border border-[#28353D] text-center">
-                  <span className="text-[10px] font-mono text-[#77968A] font-semibold block uppercase">
+                <div className="p-2.5 rounded-well bg-paper border border-rule text-center">
+                  <span className="text-xs font-mono text-ink-muted block">
                     {col.id}
                   </span>
-                  <span className="text-xs font-bold text-[#E7E5DE] block truncate font-display">
+                  <span className="text-xs font-medium text-ink block truncate">
                     {col.name}
                   </span>
                 </div>
@@ -182,29 +188,30 @@ export const MitreMatrixModal: React.FC<MitreMatrixModalProps> = ({ onClose }) =
                     return (
                       <button
                         key={tech.id}
+                        type="button"
                         onClick={() => {
                           cyberAudio.tactileClick();
                           setSelectedTech(tech);
                         }}
-                        className={`w-full p-3 rounded-xl text-left border transition-all cursor-pointer ${
+                        className={`w-full p-3 rounded-well text-left border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#1B2428] border-[#48B9AD] shadow-tealGlow'
-                            : 'bg-[#101316] border-[#28353D] hover:border-[#34454F] hover:bg-[#1B2428]'
+                            ? 'bg-paper-3 border-accent'
+                            : 'bg-paper border-rule hover:bg-paper-3'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
                           <span
-                            className={`text-[11px] font-mono font-bold ${
-                              isSelected ? 'text-[#48B9AD]' : 'text-[#E7E5DE]'
+                            className={`text-xs font-mono font-medium ${
+                              isSelected ? 'text-obsidian-teal' : 'text-ink'
                             }`}
                           >
                             {tech.id}
                           </span>
-                          <span className="text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded bg-[#D75C60]/15 text-[#D75C60] border border-[#D75C60]/30">
+                          <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-paper-3 text-obsidian-red border border-rule">
                             {tech.confidence}%
                           </span>
                         </div>
-                        <span className="text-xs font-medium text-[#9BA6A3] block leading-tight">
+                        <span className="text-xs text-ink-muted block leading-tight">
                           {tech.name}
                         </span>
                       </button>
@@ -217,37 +224,36 @@ export const MitreMatrixModal: React.FC<MitreMatrixModalProps> = ({ onClose }) =
 
           {/* Technique Deep-Dive Inspector Deck */}
           {selectedTech && (
-            <div className="p-5 rounded-2xl bg-[#101316] border border-[#28353D] space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#28353D]">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold font-mono text-[#48B9AD]">{selectedTech.id}</span>
-                  <span className="text-[#657370]">·</span>
-                  <span className="text-sm font-bold text-[#E7E5DE] font-display">{selectedTech.name}</span>
-                  <span className="text-[11px] px-2 py-0.5 rounded bg-[#1B2428] text-[#77968A] border border-[#28353D] font-mono">
+            <div className="p-5 rounded-well bg-paper border border-rule space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rule">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-sm font-medium font-mono text-obsidian-teal">{selectedTech.id}</span>
+                  <span className="text-sm font-medium text-ink font-display">{selectedTech.name}</span>
+                  <span className="text-xs px-2 py-0.5 rounded bg-paper-2 text-ink-muted border border-rule">
                     Tactic: {selectedTech.tactic}
                   </span>
                 </div>
-                <span className="text-xs text-[#48B9AD] font-semibold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#48B9AD]" />
-                  Correlated by Sentinel Swarm
+                <span className="text-xs text-obsidian-teal font-medium flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-obsidian-teal" />
+                  Correlated by Quad Swarm
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-sans">
-                <div className="p-4 rounded-xl bg-[#151B1F] border border-[#28353D] space-y-1.5">
-                  <span className="text-xs font-mono font-semibold text-[#77968A] uppercase tracking-wide block">
-                    Forensic Evidence & Signature
+                <div className="p-4 rounded-well bg-paper-2 border border-rule space-y-1.5">
+                  <span className="text-xs font-medium text-ink-muted block">
+                    Forensic evidence and signature
                   </span>
-                  <p className="text-[#9BA6A3] leading-relaxed">
+                  <p className="text-ink-2 leading-relaxed">
                     {selectedTech.evidence}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#151B1F] border border-[#28353D] space-y-1.5">
-                  <span className="text-xs font-mono font-semibold text-[#48B9AD] uppercase tracking-wide block">
-                    Automated Containment Directive
+                <div className="p-4 rounded-well bg-paper-2 border border-rule space-y-1.5">
+                  <span className="text-xs font-medium text-obsidian-teal block">
+                    Containment directive
                   </span>
-                  <code className="text-[#48B9AD] font-mono text-[11px] block leading-relaxed bg-[#101316] p-2.5 rounded-lg border border-[#28353D]">
+                  <code className="text-ink font-mono text-xs block leading-relaxed bg-paper p-2.5 rounded-well border border-rule">
                     {selectedTech.containment}
                   </code>
                 </div>

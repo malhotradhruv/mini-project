@@ -117,6 +117,7 @@ export default function AmbientCanvas() {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0 opacity-70"
     />
   );

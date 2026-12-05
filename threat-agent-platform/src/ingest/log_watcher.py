@@ -42,7 +42,7 @@ class LogFileWatcher:
 
         if not os.path.exists(self.log_path):
             with open(self.log_path, "w", encoding="utf-8") as f:
-                f.write(f"# Sentinel SOC Log Stream Initialized: {_utc_now_iso()}\n")
+                f.write(f"# Quad SOC Log Stream Initialized: {_utc_now_iso()}\n")
 
     def read_new_lines(self) -> List[str]:
         """Tails the file from the previous cursor position."""

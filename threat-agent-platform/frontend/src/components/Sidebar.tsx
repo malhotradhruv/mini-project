@@ -63,7 +63,7 @@ export default function Sidebar() {
     <>
       <header className="sticky top-0 z-40 w-full bg-[#101316]/95 backdrop-blur-md border-b border-[#28353D] transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Left Brand Identity: SENTINEL // OBSIDIAN */}
+          {/* Left Brand Identity: Quad */}
           <div className="flex items-center gap-3 flex-shrink-0">
             <div
               className="flex items-center gap-2.5 cursor-pointer group"
@@ -75,7 +75,7 @@ export default function Sidebar() {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold tracking-tight text-[#E7E5DE] block leading-tight font-display whitespace-nowrap">
-                    Sentinel-AI
+                    Quad
                   </span>
                   <span className="hidden sm:inline-block px-1.5 py-0.2 rounded text-[10px] font-mono font-semibold bg-[#151B1F] text-[#48B9AD] border border-[#28353D] whitespace-nowrap">
                     Obsidian

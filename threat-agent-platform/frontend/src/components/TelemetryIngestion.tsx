@@ -108,7 +108,7 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
             className="flex items-center space-x-2 px-3.5 py-2 rounded-lg bg-soc-danger/10 hover:bg-soc-danger/20 border border-soc-danger/40 text-soc-danger text-xs font-mono font-medium transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-soc-danger-glow/20"
           >
             <Zap className="h-3.5 w-3.5 text-soc-danger animate-pulse" />
-            <span>⚡ Load Scenario A: Coordinated Multi-Stage Attack</span>
+            <span>Load Scenario A: Coordinated Multi-Stage Attack</span>
           </button>
 
           <button
@@ -118,7 +118,7 @@ export const TelemetryIngestion: React.FC<TelemetryIngestionProps> = ({
             className="flex items-center space-x-2 px-3.5 py-2 rounded-lg bg-soc-success/10 hover:bg-soc-success/20 border border-soc-success/40 text-soc-success text-xs font-mono font-medium transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Shield className="h-3.5 w-3.5 text-soc-success" />
-            <span>🛡️ Load Scenario B: Benign Isolated Traffic</span>
+            <span>Load Scenario B: Benign Isolated Traffic</span>
           </button>
 
           {isPayloadProvided && (

@@ -97,7 +97,7 @@ async def seed_default_admin():
             session.add(default_admin)
             await session.commit()
             print("\n" + "=" * 60)
-            print("🛡️  SENTINEL-AI DEFAULT ADMIN SEEDED AUTOMATICALLY:")
+            print("QUAD DEFAULT ADMIN SEEDED AUTOMATICALLY:")
             print("   • Username : admin")
             print("   • Password : admin123")
             print("=" * 60 + "\n")
@@ -375,7 +375,7 @@ async def lifespan(app: FastAPI):
 # FastAPI App Initialization & CORS
 # ---------------------------------------------------------------------------
 app = FastAPI(
-    title="SentinelAI: Autonomous Swarm SOC Platform",
+    title="Quad: Autonomous Swarm SOC Platform",
     description=(
         "Asynchronous Multi-Agent Threat Triage and Cyber War Room Platform conforming to "
         "IEEE Access (Hmimou et al., 2025). Provides REST endpoints, single-device auth, and real-time streaming."
@@ -548,7 +548,7 @@ async def get_ingest_status():
         "services": {
             "imap_daemon": {
                 "status": "LISTENING",
-                "endpoint": "security@sentinel.internal",
+                "endpoint": "security@quad.internal",
                 "protocol": "IMAP/SSL",
                 "port": 993,
             },
@@ -922,7 +922,7 @@ async def trigger_seed_incidents():
 async def root_endpoint():
     """Welcome and API documentation routing."""
     return {
-        "title": "SentinelAI: Autonomous Swarm SOC Platform",
+        "title": "Quad: Autonomous Swarm SOC Platform",
         "reference": "IEEE Access (Hmimou et al., 2025)",
         "active_llm": "llama-3.3-70b-versatile",
         "docs_url": "/docs",

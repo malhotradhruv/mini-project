@@ -21,7 +21,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 // Global Axios Request Interceptor for Bearer token
 axios.interceptors.request.use(
   (config) => {
-    const savedToken = localStorage.getItem('token') || localStorage.getItem('sentinel_token');
+    const savedToken = localStorage.getItem('token') || localStorage.getItem('quad_token');
     if (savedToken) {
       config.headers = config.headers || {};
       config.headers.Authorization = `Bearer ${savedToken}`;
@@ -45,12 +45,12 @@ axios.interceptors.response.use(
       localStorage.removeItem('token');
       localStorage.removeItem('role');
       localStorage.removeItem('username');
-      localStorage.removeItem('sentinel_token');
-      localStorage.removeItem('sentinel_role');
-      localStorage.removeItem('sentinel_user');
+      localStorage.removeItem('quad_token');
+      localStorage.removeItem('quad_role');
+      localStorage.removeItem('quad_user');
 
       sessionStorage.setItem(
-        'sentinel_revoked_reason',
+        'quad_revoked_reason',
         '⚠️ Session Revoked: Your session was invalidated because another device logged into this account.'
       );
       window.location.href = '/login';
@@ -61,21 +61,21 @@ axios.interceptors.response.use(
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [token, setToken] = useState<string | null>(
-    () => localStorage.getItem('token') || localStorage.getItem('sentinel_token')
+    () => localStorage.getItem('token') || localStorage.getItem('quad_token')
   );
   const [role, setRole] = useState<string | null>(
-    () => localStorage.getItem('role') || localStorage.getItem('sentinel_role')
+    () => localStorage.getItem('role') || localStorage.getItem('quad_role')
   );
   const [username, setUsername] = useState<string | null>(
-    () => localStorage.getItem('username') || localStorage.getItem('sentinel_user')
+    () => localStorage.getItem('username') || localStorage.getItem('quad_user')
   );
 
   // Persistent device ID for Single-Device Session Lock
   const [deviceId] = useState<string>(() => {
-    let saved = localStorage.getItem('sentinel_device_id');
+    let saved = localStorage.getItem('quad_device_id');
     if (!saved) {
       saved = 'dev_' + Math.random().toString(36).substring(2, 12);
-      localStorage.setItem('sentinel_device_id', saved);
+      localStorage.setItem('quad_device_id', saved);
     }
     return saved;
   });
@@ -99,9 +99,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             localStorage.setItem('token', access_token);
             localStorage.setItem('role', userRole || 'ANALYST');
             localStorage.setItem('username', resolvedUser);
-            localStorage.setItem('sentinel_token', access_token);
-            localStorage.setItem('sentinel_role', userRole || 'ANALYST');
-            localStorage.setItem('sentinel_user', resolvedUser);
+            localStorage.setItem('quad_token', access_token);
+            localStorage.setItem('quad_role', userRole || 'ANALYST');
+            localStorage.setItem('quad_user', resolvedUser);
             setToken(access_token);
             setRole(userRole || 'ANALYST');
             setUsername(resolvedUser);
@@ -135,9 +135,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('token', access_token);
     localStorage.setItem('role', userRole || 'ANALYST');
     localStorage.setItem('username', resolvedUser);
-    localStorage.setItem('sentinel_token', access_token);
-    localStorage.setItem('sentinel_role', userRole || 'ANALYST');
-    localStorage.setItem('sentinel_user', resolvedUser);
+    localStorage.setItem('quad_token', access_token);
+    localStorage.setItem('quad_role', userRole || 'ANALYST');
+    localStorage.setItem('quad_user', resolvedUser);
 
     setToken(access_token);
     setRole(userRole || 'ANALYST');
@@ -148,9 +148,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.removeItem('token');
     localStorage.removeItem('role');
     localStorage.removeItem('username');
-    localStorage.removeItem('sentinel_token');
-    localStorage.removeItem('sentinel_role');
-    localStorage.removeItem('sentinel_user');
+    localStorage.removeItem('quad_token');
+    localStorage.removeItem('quad_role');
+    localStorage.removeItem('quad_user');
     setToken(null);
     setRole(null);
     setUsername(null);

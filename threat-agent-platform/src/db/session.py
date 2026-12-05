@@ -9,7 +9,7 @@ from pathlib import Path
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from src.db.models import Base
 
-DB_PATH = os.getenv("DB_PATH", "data/sentinel_soc.db")
+DB_PATH = os.getenv("DB_PATH", "data/quad_soc.db")
 db_dir = os.path.dirname(DB_PATH)
 if db_dir:
     os.makedirs(db_dir, exist_ok=True)
