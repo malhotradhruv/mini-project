@@ -247,9 +247,6 @@ export default function CinematicEntry() {
         <div className="container flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--color-muted)]">
           <span>Quad Threat Correlation</span>
           <div className="flex items-center gap-6">
-            <Link to="/overview" className="hover:text-[var(--color-ink)] transition-colors">
-              Overview
-            </Link>
             <Link to="/investigate" className="hover:text-[var(--color-ink)] transition-colors">
               Investigate
             </Link>

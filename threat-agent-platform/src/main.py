@@ -522,9 +522,31 @@ async def register(req: AuthRequest, db: AsyncSession = Depends(get_db)):
     return {"message": "User registered successfully"}
 
 
+class ResetPasswordRequest(BaseModel):
+    username: str
+    new_password: str
+    device_id: str = "default_device"
+
+
 @app.post("/api/v1/auth/login", tags=["Authentication"])
 async def login(req: AuthRequest, db: AsyncSession = Depends(get_db)):
     return await AuthService.authenticate_user(db, req.username, req.password, req.device_id)
+
+
+@app.post("/api/v1/auth/reset-password", tags=["Authentication"])
+async def reset_password(req: ResetPasswordRequest, db: AsyncSession = Depends(get_db)):
+    if len(req.new_password) < 4:
+        raise HTTPException(status_code=400, detail="Password must be at least 4 characters")
+
+    stmt = select(User).where(User.username == req.username)
+    user = (await db.execute(stmt)).scalar_one_or_none()
+    if not user:
+        raise HTTPException(status_code=404, detail="Account not found")
+
+    user.password_hash = AuthService.get_password_hash(req.new_password)
+    user.active_device_token = req.device_id
+    await db.commit()
+    return {"message": "Password updated successfully"}
 
 
 # ---------------------------------------------------------------------------

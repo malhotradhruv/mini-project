@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
-  Compass,
   Crosshair,
   Network,
   Radio,
@@ -15,7 +14,6 @@ import cyberAudio from '../utils/CyberSoundEngine';
 import CommandPalette from './CommandPalette';
 
 const NAV_DESTINATIONS = [
-  { label: 'Overview', path: '/overview', icon: Compass },
   { label: 'Investigate', path: '/investigate', icon: Crosshair },
   { label: 'Intelligence', path: '/intelligence', icon: Network },
   { label: 'Sources', path: '/sources', icon: Radio },
@@ -56,24 +54,24 @@ export default function FloatingNav() {
       <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
         <nav
           aria-label="Primary Navigation"
-          className="floating-glass rounded-full px-2.5 py-1.5 flex items-center gap-1 sm:gap-1.5"
+          className="floating-glass rounded-full px-3.5 py-2 flex items-center gap-1.5 sm:gap-2"
         >
-          {/* Return to Cinematic Story */}
+          {/* Home */}
           <button
             onClick={() => {
               cyberAudio.tactileClick();
               navigate('/');
             }}
             title="Home"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--color-accent-text)] hover:bg-[var(--color-paper-3)] transition-colors cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--color-accent-text)] hover:bg-[var(--color-paper-3)] transition-colors cursor-pointer shrink-0"
           >
             <Shield className="w-4 h-4" />
           </button>
 
-          <div className="w-[1px] h-4 bg-[var(--color-rule)] mx-0.5 shrink-0" />
+          <div className="w-[1px] h-5 bg-[var(--color-rule)] mx-0.5 shrink-0" />
 
           {/* 5 Core Experiences */}
-          <div className="flex items-center gap-0.5 sm:gap-1">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             {NAV_DESTINATIONS.map((item) => {
               const Icon = item.icon;
               return (
@@ -82,21 +80,21 @@ export default function FloatingNav() {
                   to={item.path}
                   onClick={() => cyberAudio.tactileClick()}
                   className={({ isActive }) =>
-                    `flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                    `flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer shrink-0 ${
                       isActive
                         ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)] font-medium'
                         : 'text-[var(--color-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-paper-3)]'
                     }`
                   }
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-4 h-4" />
                   <span className="hidden md:inline">{item.label}</span>
                 </NavLink>
               );
             })}
           </div>
 
-          <div className="w-[1px] h-4 bg-[var(--color-rule)] mx-0.5 shrink-0" />
+          <div className="w-[1px] h-5 bg-[var(--color-rule)] mx-0.5 shrink-0" />
 
           {/* Command Palette Trigger */}
           <button
@@ -105,9 +103,9 @@ export default function FloatingNav() {
               setCmdOpen(true);
             }}
             title="Command Palette (Ctrl+K)"
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs text-[var(--color-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-paper-3)] transition-colors cursor-pointer shrink-0"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-paper-3)] transition-colors cursor-pointer shrink-0"
           >
-            <Command className="w-3 h-3" />
+            <Command className="w-3.5 h-3.5" />
             <span>K</span>
           </button>
 
@@ -120,9 +118,9 @@ export default function FloatingNav() {
                 navigate('/login');
               }}
               title={`Signed in as ${username} (Click to sign out)`}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-error)] hover:bg-[var(--color-paper-3)] transition-colors cursor-pointer shrink-0"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-error)] hover:bg-[var(--color-paper-3)] transition-colors cursor-pointer shrink-0"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-4 h-4" />
             </button>
           )}
         </nav>
